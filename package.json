@@ -1,0 +1,28 @@
+{
+  "name": "aljawf-agrico-mvp",
+  "version": "1.0.0",
+  "description": "منصة الجوف الزراعية الذكية للتسويق والاستثمار الزراعي - النموذج الأولي (MVP)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test/api-test.js"
+  },
+  "keywords": [
+    "agriculture",
+    "aljawf",
+    "yemen",
+    "marketplace",
+    "investment",
+    "logistics",
+    "ai-advisor",
+    "mvp"
+  ],
+  "author": "فريق منصة الجوف الزراعية",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1"
+  }
+}

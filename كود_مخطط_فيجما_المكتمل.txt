@@ -1,0 +1,232 @@
+graph TB
+    %% ----------------- 1. الكيانات (Entities - مستطيلات) -----------------
+    E_User["المستخدم"]
+    E_Role["الأدوار"]
+    E_Product["المنتج الزراعي"]
+    E_Unit["وحدات القياس"]
+    E_Order["طلب الشراء"]
+    E_InvestOpp["الفرصة الاستثمارية"]
+    E_InvestReq["طلب استثمار"]
+    E_TransService["خدمة النقل الزراعي"]
+    E_Vehicle["بيانات المركبة"]
+    E_TransOrder["طلب نقل"]
+    E_Message["الرسالة"]
+    E_Media["الوسائط"]
+    E_Notification["الإشعارات"]
+    E_Complaint["البلاغات والشكاوى"]
+    E_Review["التقييمات"]
+    
+    %% كيانات جديدة من التحليل:
+    E_AIChat["محادثات المساعد الذكي"]
+    E_AIDiagnosis["تشخيص الآفات بالصور"]
+    E_KYC["طلب توثيق الحساب"]
+
+    %% ----------------- 2. المعينات (العلاقات - Relationships) -----------------
+    R_HasRole{"يضم"}
+    R_AddsProd{"يضيف"}
+    R_UnitMeasure{"يقاس بـ"}
+    R_CreatesOrder{"ينشئ"}
+    R_OrderProd{"يطلب"}
+    R_CreatesOpp{"ينشئ"}
+    R_OppReq{"يتضمن"}
+    R_AppliesReq{"يقدم"}
+    R_CreatesTrans{"ينشئ"}
+    R_ServiceVehicles{"تضم"}
+    R_VehicleUsed{"تستخدم في"}
+    R_CreatesTransOrder{"يقدم"}
+    R_OrderTrans{"يشحن عبر"}
+    R_TransServiceOrder{"تخدم"}
+    R_SendsMsg{"يرسل"}
+    R_ReceivesMsg{"يستقبل"}
+    R_MsgMedia{"تحتوي"}
+    R_ReceivesNotif{"يستلم"}
+    R_FilesComplaint{"يقدم"}
+    R_GivesReview{"يقدم تقييم"}
+    R_GetsReview{"يحصل على تقييم"}
+    R_ReviewOrder{"توثق عبر"}
+
+    %% علاقات الكيانات الجديدة:
+    R_ConsultsAI{"يستشير"}
+    R_PerformsDiagnosis{"يحلل فحص"}
+    R_SubmitsKYC{"يقدم طلب توثيق"}
+
+    %% ----------------- 3. ربط الكيانات بالعلاقات -----------------
+    E_Role ---|1| R_HasRole ---|N| E_User
+    E_User ---|1| R_AddsProd ---|N| E_Product
+    E_Unit ---|1| R_UnitMeasure ---|N| E_Product
+    E_User ---|1| R_CreatesOrder ---|N| E_Order
+    E_Product ---|1| R_OrderProd ---|N| E_Order
+    E_User ---|1| R_CreatesOpp ---|N| E_InvestOpp
+    E_InvestOpp ---|1| R_OppReq ---|N| E_InvestReq
+    E_User ---|1| R_AppliesReq ---|N| E_InvestReq
+    E_User ---|1| R_CreatesTrans ---|N| E_TransService
+    E_TransService ---|1| R_ServiceVehicles ---|N| E_Vehicle
+    E_Vehicle ---|1| R_VehicleUsed ---|N| E_TransOrder
+    E_User ---|1| R_CreatesTransOrder ---|N| E_TransOrder
+    E_Order ---|1| R_OrderTrans ---|1| E_TransOrder
+    E_TransService ---|1| R_TransServiceOrder ---|N| E_TransOrder
+    E_User ---|1| R_SendsMsg ---|N| E_Message
+    E_User ---|1| R_ReceivesMsg ---|N| E_Message
+    E_Message ---|1| R_MsgMedia ---|N| E_Media
+    E_User ---|1| R_ReceivesNotif ---|N| E_Notification
+    E_User ---|1| R_FilesComplaint ---|N| E_Complaint
+    E_User ---|1| R_GivesReview ---|N| E_Review
+    E_User ---|1| R_GetsReview ---|N| E_Review
+    E_Order ---|1| R_ReviewOrder ---|1| E_Review
+
+    %% روابط الكيانات الجديدة:
+    E_User ---|1| R_ConsultsAI ---|N| E_AIChat
+    E_User ---|1| R_PerformsDiagnosis ---|N| E_AIDiagnosis
+    E_User ---|1| R_SubmitsKYC ---|1| E_KYC
+
+    %% ----------------- 4. الخصائص (Attributes - أشكال بيضاوية) -----------------
+    %% المستخدم:
+    A_U_PK(["رقم المستخدم - PK"]) --- E_User
+    A_U_Name(["الاسم الكامل"]) --- E_User
+    A_U_Phone(["رقم الجوال"]) --- E_User
+    A_U_Pass(["كلمة المرور"]) --- E_User
+    A_U_RoleFK(["رقم الدور - FK"]) --- E_User
+    A_U_Status(["حالة الحساب"]) --- E_User
+    A_U_Verified(["حالة التوثيق"]) --- E_User
+    A_U_AllowPhone(["السماح بعرض الجوال"]) --- E_User
+
+    %% الأدوار:
+    A_R_PK(["رقم الدور - PK"]) --- E_Role
+    A_R_Title(["عنوان الدور"]) --- E_Role
+
+    %% وحدات القياس:
+    A_Unit_PK(["رقم الوحدة - PK"]) --- E_Unit
+    A_Unit_Name(["اسم الوحدة"]) --- E_Unit
+
+    %% المنتج الزراعي:
+    A_P_PK(["رقم المنتج - PK"]) --- E_Product
+    A_P_Name(["اسم المنتج"]) --- E_Product
+    A_P_Var(["الصنف"]) --- E_Product
+    A_P_Crop(["نوع المحصول"]) --- E_Product
+    A_P_Qty(["الكمية"]) --- E_Product
+    A_P_Price(["السعر"]) --- E_Product
+    A_P_GPS(["إحداثيات المزرعة - GPS"]) --- E_Product
+    A_P_Dist(["المديرية"]) --- E_Product
+    A_P_Desc(["وصف المنتج"]) --- E_Product
+    A_P_UFK(["رقم المستخدم - FK"]) --- E_Product
+    A_P_UnitFK(["رقم الوحدة - FK"]) --- E_Product
+
+    %% طلب الشراء:
+    A_O_PK(["رقم الطلب - PK"]) --- E_Order
+    A_O_Qty(["الكمية المطلوبة"]) --- E_Order
+    A_O_Status(["حالة الطلب"]) --- E_Order
+    A_O_UFK(["رقم المستخدم - FK"]) --- E_Order
+    A_O_PFK(["رقم المنتج - FK"]) --- E_Order
+
+    %% الفرصة الاستثمارية:
+    A_IO_PK(["رقم الفرصة - PK"]) --- E_InvestOpp
+    A_IO_Loc(["الموقع"]) --- E_InvestOpp
+    A_IO_Crop(["المحصول المستهدف"]) --- E_InvestOpp
+    A_IO_Cap(["رأس المال المطلوب"]) --- E_InvestOpp
+    A_IO_Area(["المساحة الكلية"]) --- E_InvestOpp
+    A_IO_Desc(["وصف المشروع"]) --- E_InvestOpp
+    A_IO_Dur(["المدة الزمنية"]) --- E_InvestOpp
+    A_IO_UFK(["رقم المستخدم - FK"]) --- E_InvestOpp
+
+    %% طلب استثمار:
+    A_IR_PK(["رقم طلب الاستثمار - PK"]) --- E_InvestReq
+    A_IR_Offer(["المبلغ المقترح للاستثمار"]) --- E_InvestReq
+    A_IR_Status(["حالة طلب الاستثمار"]) --- E_InvestReq
+    A_IR_OFK(["رقم الفرصة - FK"]) --- E_InvestReq
+    A_IR_UFK(["رقم المستخدم - FK"]) --- E_InvestReq
+
+    %% خدمة النقل الزراعي:
+    A_TS_PK(["رقم خدمة النقل - PK"]) --- E_TransService
+    A_TS_Prods(["أنواع المنتجات المنقولة"]) --- E_TransService
+    A_TS_Areas(["مناطق التغطية"]) --- E_TransService
+    A_TS_GPS(["موقع الناقل - GPS"]) --- E_TransService
+    A_TS_UFK(["رقم المستخدم - FK"]) --- E_TransService
+
+    %% بيانات المركبة:
+    A_V_PK(["رقم المركبة - PK"]) --- E_Vehicle
+    A_V_Type(["نوع المركبة"]) --- E_Vehicle
+    A_V_Plate(["رقم اللوحة"]) --- E_Vehicle
+    A_V_Cap(["سعة الحمولة"]) --- E_Vehicle
+    A_V_SFK(["رقم خدمة النقل - FK"]) --- E_Vehicle
+
+    %% طلب نقل:
+    A_TO_PK(["رقم طلب النقل - PK"]) --- E_TransOrder
+    A_TO_Pick(["موقع الاستلام"]) --- E_TransOrder
+    A_TO_Deliv(["موقع التسليم"]) --- E_TransOrder
+    A_TO_Time(["موعد استلام الشحنة"]) --- E_TransOrder
+    A_TO_Units(["عدد وحدات التعبئة"]) --- E_TransOrder
+    A_TO_PackType(["نوع التعبئة"]) --- E_TransOrder
+    A_TO_Weight(["وزن الحمولة"]) --- E_TransOrder
+    A_TO_Cap(["سعة الحمولة"]) --- E_TransOrder
+    A_TO_Status(["حالة طلب النقل"]) --- E_TransOrder
+    A_TO_UFK(["رقم المستخدم - FK"]) --- E_TransOrder
+    A_TO_SFK(["رقم خدمة النقل - FK"]) --- E_TransOrder
+    A_TO_VFK(["رقم المركبة - FK"]) --- E_TransOrder
+    A_TO_OFK(["رقم طلب الشراء - FK"]) --- E_TransOrder
+
+    %% الرسالة:
+    A_M_PK(["رقم الرسالة - PK"]) --- E_Message
+    A_M_Text(["نص الرسالة"]) --- E_Message
+    A_M_Time(["تاريخ ووقت الإرسال"]) --- E_Message
+    A_M_SenderFK(["رقم المرسل - FK"]) --- E_Message
+    A_M_RecvFK(["رقم المستقبل - FK"]) --- E_Message
+
+    %% الوسائط:
+    A_Med_PK(["رقم الوسائط - PK"]) --- E_Media
+    A_Med_Name(["اسم الملف"]) --- E_Media
+    A_Med_Type(["نوع الوسائط"]) --- E_Media
+    A_Med_Size(["حجم الملف"]) --- E_Media
+    A_Med_URL(["مسار رابط الوسائط"]) --- E_Media
+    A_Med_MFK(["رقم الرسالة - FK"]) --- E_Media
+
+    %% الإشعارات:
+    A_N_PK(["رقم الإشعار - PK"]) --- E_Notification
+    A_N_Title(["عنوان الإشعار"]) --- E_Notification
+    A_N_Body(["نص الإشعار"]) --- E_Notification
+    A_N_Type(["نوع الإشعار"]) --- E_Notification
+    A_N_Time(["تاريخ ووقت الإشعار"]) --- E_Notification
+    A_N_Status(["حالة الإشعار"]) --- E_Notification
+    A_N_UFK(["رقم المستخدم - FK"]) --- E_Notification
+
+    %% البلاغات والشكاوى:
+    A_C_PK(["رقم البلاغ والشكوى - PK"]) --- E_Complaint
+    A_C_Type(["نوع الطلب"]) --- E_Complaint
+    A_C_Subj(["موضوع البلاغ والشكوى"]) --- E_Complaint
+    A_C_Det(["تفاصيل البلاغ والشكوى"]) --- E_Complaint
+    A_C_Date(["تاريخ التقديم"]) --- E_Complaint
+    A_C_Status(["الحالة"]) --- E_Complaint
+    A_C_Action(["الإجراء المتخذ"]) --- E_Complaint
+    A_C_UFK(["رقم المستخدم - FK"]) --- E_Complaint
+    A_C_AgainstFK(["رقم المشتكى عليه - FK"]) --- E_Complaint
+
+    %% التقييمات:
+    A_Rev_PK(["رقم التقييم - PK"]) --- E_Review
+    A_Rev_Score(["درجة التقييم"]) --- E_Review
+    A_Rev_Date(["تاريخ التقييم"]) --- E_Review
+    A_Rev_ByFK(["رقم المستخدم المقيم - FK"]) --- E_Review
+    A_Rev_ToFK(["رقم المستخدم المقيم له - FK"]) --- E_Review
+    A_Rev_OFK(["رقم طلب الشراء - FK"]) --- E_Review
+
+    %% محادثات المساعد الذكي:
+    A_AI_PK(["رقم المحادثة - PK"]) --- E_AIChat
+    A_AI_Q(["نص السؤال"]) --- E_AIChat
+    A_AI_Ans(["نص الإجابة الإرشادية"]) --- E_AIChat
+    A_AI_Time(["تاريخ ووقت المحادثة"]) --- E_AIChat
+    A_AI_UFK(["رقم المستخدم - FK"]) --- E_AIChat
+
+    %% تشخيص الآفات بالصور:
+    A_Diag_PK(["رقم التشخيص - PK"]) --- E_AIDiagnosis
+    A_Diag_Img(["صورة الآفة والمرض"]) --- E_AIDiagnosis
+    A_Diag_Res(["التشخيص المقترح"]) --- E_AIDiagnosis
+    A_Diag_Rec(["التوصيات والعلاج"]) --- E_AIDiagnosis
+    A_Diag_Date(["تاريخ الفحص"]) --- E_AIDiagnosis
+    A_Diag_UFK(["رقم المستخدم - FK"]) --- E_AIDiagnosis
+
+    %% طلب توثيق الحساب:
+    A_KYC_PK(["رقم طلب التوثيق - PK"]) --- E_KYC
+    A_KYC_Type(["نوع المستند"]) --- E_KYC
+    A_KYC_File(["ملف المستند"]) --- E_KYC
+    A_KYC_Status(["حالة التوثيق"]) --- E_KYC
+    A_KYC_Date(["تاريخ التقديم"]) --- E_KYC
+    A_KYC_Rej(["سبب الرفض"]) --- E_KYC
+    A_KYC_UFK(["رقم المستخدم - FK"]) --- E_KYC

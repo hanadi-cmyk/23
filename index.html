@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فهرس كافة واجهات منصة الجوف الزراعية الذكية (55 واجهة كاملة وشاملة)</title>
+  <link rel="stylesheet" href="assets/css/cairo.css">
+  <script src="assets/js/tailwind.js"></script>
+  <link rel="stylesheet" href="assets/css/all.min.css">
+  <style>
+    body { font-family: 'Cairo', sans-serif; }
+    .badge-portal { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-farmer { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .badge-trader { background: #ffedd5; color: #9a3412; border: 1px solid #fed7aa; }
+    .badge-investor { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+    .badge-carrier { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+    .badge-admin { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .badge-trigger { background: #fef08a; color: #854d0e; border: 1px solid #fde047; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased p-4 md:p-8 space-y-10">
+
+  <!-- Main Hero Header -->
+  <header class="max-w-7xl mx-auto bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-950 text-white rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden">
+    <div class="max-w-4xl space-y-4 relative z-10">
+      <div class="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-4 py-1.5 rounded-full text-xs font-bold">
+        <i class="fa-solid fa-layer-group text-amber-400"></i> المعرض الشامل الكامل (55 واجهة متكاملة مع الحالات الشرطية والاستثنائية)
+      </div>
+      <h1 class="text-3xl md:text-5xl font-black leading-tight">
+        منظومة واجهات منصة الجوف للتسويق والاستثمار الزراعي الذكية
+      </h1>
+      <p class="text-sm md:text-base text-emerald-100 font-medium leading-relaxed">
+        شاملة كافة الشاشات الأساسية، لوحات التحكم، معالجات البيانات، بالإضافة إلى <strong>كافة النوافذ الشرطية المنبثقة (Modals)، حالات عدم الاتصال (Offline)، الحالات الفارغة (Empty States)، وشاشات النجاح والخطأ</strong>. جاهزة للاستيراد المباشر في Figma عبر إضافة <span class="text-amber-400 font-bold">html.to.design</span>.
+      </p>
+
+      <!-- Stats Summary -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 text-center text-xs font-bold">
+        <div class="bg-white/10 backdrop-blur p-3 rounded-2xl border border-white/10">
+          <div class="text-2xl font-black text-amber-400">55</div>
+          <div class="text-emerald-200 mt-0.5">واجهة ونافذة شرطية</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur p-3 rounded-2xl border border-white/10">
+          <div class="text-2xl font-black text-emerald-400">9</div>
+          <div class="text-emerald-200 mt-0.5">منظومات وتصنيفات رئيسية</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur p-3 rounded-2xl border border-white/10">
+          <div class="text-2xl font-black text-sky-400">100%</div>
+          <div class="text-emerald-200 mt-0.5">متوافقة مع Figma</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur p-3 rounded-2xl border border-white/10">
+          <div class="text-2xl font-black text-purple-400">Edge-Cases</div>
+          <div class="text-emerald-200 mt-0.5">تغطية تامة لكافة الحالات</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Filters Quick Bar -->
+  <div class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto text-xs font-bold py-1">
+    <a href="#sec-public" class="px-4 py-2 bg-emerald-800 text-white rounded-xl whitespace-nowrap shadow-sm">1. البوابة العامة (10)</a>
+    <a href="#sec-auth" class="px-4 py-2 bg-white text-slate-700 hover:bg-slate-200 rounded-xl whitespace-nowrap border border-slate-200">2. المصادقة والحسابات (7)</a>
+    <a href="#sec-farmer" class="px-4 py-2 bg-white text-slate-700 hover:bg-slate-200 rounded-xl whitespace-nowrap border border-slate-200">3. منظومة المزارع (13)</a>
+    <a href="#sec-trader" class="px-4 py-2 bg-white text-slate-700 hover:bg-slate-200 rounded-xl whitespace-nowrap border border-slate-200">4. منظومة التاجر (6)</a>
+    <a href="#sec-investor" class="px-4 py-2 bg-white text-slate-700 hover:bg-slate-200 rounded-xl whitespace-nowrap border border-slate-200">5. منظومة المستثمر (4)</a>
+    <a href="#sec-carrier" class="px-4 py-2 bg-white text-slate-700 hover:bg-slate-200 rounded-xl whitespace-nowrap border border-slate-200">6. منظومة الناقل (5)</a>
+    <a href="#sec-shared" class="px-4 py-2 bg-white text-slate-700 hover:bg-slate-200 rounded-xl whitespace-nowrap border border-slate-200">7. الخدمات المشتركة (5)</a>
+    <a href="#sec-admin" class="px-4 py-2 bg-white text-slate-700 hover:bg-slate-200 rounded-xl whitespace-nowrap border border-slate-200">8. لوحة المشرف العام (1)</a>
+    <a href="#sec-conditional" class="px-4 py-2 bg-amber-500 text-slate-950 rounded-xl whitespace-nowrap shadow-sm">9. النوافذ والحالات الشرطية (8)</a>
+  </div>
+
+  <div class="max-w-7xl mx-auto space-y-12">
+
+    <!-- 1. البوابة العامة -->
+    <section id="sec-public" class="space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-emerald-800 text-white flex items-center justify-center font-black text-sm">1</span>
+          <div>
+            <h2 class="text-xl font-black text-slate-900">البوابة العامة والزوار (Public & Portal Ecosystem)</h2>
+            <p class="text-xs text-slate-500">10 واجهات تشمل الصفحة الرئيسية وسوق المحاصيل والخرائط GIS وأدلة المواسم</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+        <a href="صفحات_الواجهات_المستقلة/16_الصفحة_الرئيسية_العامة_Landing_Page.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-01</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">Landing Page</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">الصفحة الرئيسية العامة للمنصة</h3>
+          <p class="text-slate-500 leading-relaxed">البانر التعريفي، إحصائيات المزارع، أحدث المحاصيل، وبوابات الأدوار.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/03_سوق_المحاصيل_الرئيسي.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-02</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">Marketplace</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">سوق ومخزن المحاصيل الزراعية</h3>
+          <p class="text-slate-500 leading-relaxed">شبكة كروت المحاصيل بالجملة مع الفلتر والتصنيفات والأسعار.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/04_تفاصيل_المحصول_الكاملة.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-04</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">Product Showcase</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">صفحة تفاصيل المحصول الزراعي الكاملة</h3>
+          <p class="text-slate-500 leading-relaxed">المواصفات، رتبة الجودة، صور المحصول، موقع المزرعة، ومحفظة المزارع.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/11_بوابة_المستثمر_والفرص.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-05</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">Investment Directory</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">كتالوج الفرص الاستثمارية المتاحة</h3>
+          <p class="text-slate-500 leading-relaxed">استعراض مشاريع استصلاح الأراضي والبيوت المحمية المفتوحة للتمويل.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/18_تفاصيل_الفرصة_الاستثمارية_العميقة.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-06</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">Investment Deep-Dive</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">تفاصيل دراسة الفرصة الاستثمارية العميقة</h3>
+          <p class="text-slate-500 leading-relaxed">دراسة الجدوى، بنود رأس المال، الصكوك المعتمدة، ونافذة تقديم العرض.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/19_دليل_أسطول_خدمات_النقل.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-07</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">Carriers Directory</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">دليل أسطول خدمات النقل واللوجستيات</h3>
+          <p class="text-slate-500 leading-relaxed">دليل الشاحنات المبردة والتريلات والدينا المتاحة لنقل محاصيل الجوف.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/20_الملف_العام_للناقل_وخدماته.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-08</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">Carrier Profile</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">الملف العام للناقل وخدماته المعتمدة</h3>
+          <p class="text-slate-500 leading-relaxed">مواصفات الشاحنة، كرت التشغيل، الأسعار الاسترشادية، والتقييمات الموثقة.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/21_المركز_الإعلامي_ودليل_مواسم_الجوف.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-09</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">Seasons & Guide</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">المركز الإعلامي ودليل مواسم الجوف</h3>
+          <p class="text-slate-500 leading-relaxed">روزنامة حصاد القمح والتمور، تنبيهات الطقس والصقيع، وإرشادات مكتب الزراعة.</p>
+        </a>
+        </div>
+    </section>
+
+    <!-- 2. المصادقة -->
+    <section id="sec-auth" class="space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-slate-800 text-white flex items-center justify-center font-black text-sm">2</span>
+          <div>
+            <h2 class="text-xl font-black text-slate-900">المصادقة وإدارة الحسابات (Auth & Lifecycle)</h2>
+            <p class="text-xs text-slate-500">7 واجهات تشمل الدخول، اختيار الأدوار، OTP، الأمان، وإلغاء الحساب</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+        <a href="صفحات_الواجهات_المستقلة/01_تسجيل_الدخول.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-11</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">Login</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">شاشة تسجيل الدخول الموحدة</h3>
+          <p class="text-slate-500">دخول المزارعين والتجار والمستثمرين بالهاتف أو البريد وكلمة المرور.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/02_إنشاء_حساب_واختيار_الدور.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-12</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">Register</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">شاشة اختيار الدور والتسجيل المرن</h3>
+          <p class="text-slate-500">تسجيل مرن بالهاتف أو البريد لتخفيف الضغط، مع اختيار الدور: مزارع، تاجر، مستثمر، ناقل.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/23_شاشة_رمز_التحقق_الهاتف_OTP.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-13</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">Multi-channel OTP</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">شاشة رمز التحقق والتفعيل (OTP)</h3>
+          <p class="text-slate-500">دعم قنوات متعددة (SMS / إيميل / واتساب) لتفادي تأخر الرسائل وتخفيف ضغط الشبكة.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/24_استعادة_وتعيين_كلمة_المرور.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-14</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">Password Reset</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">استعادة وتعيين كلمة المرور</h3>
+          <p class="text-slate-500">تعيين كلمة المرور الجديدة مع مقياس قوة كلمة المرور المعتمد.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/25_إعدادات_الملف_الشخصي_والحساب.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-15</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">Profile Settings</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">إعدادات الملف الشخصي وتحديث البيانات</h3>
+          <p class="text-slate-500">تعديل بيانات الاتصال، المديرية، وإدارة تفضيلات الإشعارات.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/26_شاشة_الحساب_المعلق_وطلب_الالتماس.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-red-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-16</span><span class="badge-admin text-[10px] font-bold px-2 py-0.5 rounded-full">Suspended / Appeal</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-red-700 transition">شاشة الحساب المعلق مع نموذج الالتماس</h3>
+          <p class="text-slate-500">إشعار سبب الإيقاف ونموذج رفع الأدلة للجنة الرقابة والامتثال.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/27_نافذة_تأكيد_تعطيل_أو_حذف_الحساب.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-red-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-17</span><span class="badge-admin text-[10px] font-bold px-2 py-0.5 rounded-full">Deactivation Modal</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-red-700 transition">نافذة تأكيد حذف أو تعطيل الحساب</h3>
+          <p class="text-slate-500">تحذيرات حذف المحاصيل والتحقق من عدم وجود صفقات شراء جارية.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. منظومة المزارع -->
+    <section id="sec-farmer" class="space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-amber-600 text-white flex items-center justify-center font-black text-sm">3</span>
+          <div>
+            <h2 class="text-xl font-black text-slate-900">منظومة المزارع (Farmer Ecosystem)</h2>
+            <p class="text-xs text-slate-500">13 واجهة تشمل لوحة التحكم، معالج المحاصيل، قبول الطلبات، والاستثمار الذكي</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+        <a href="صفحات_الواجهات_المستقلة/05_لوحة_تحكم_المزارع.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-18</span><span class="badge-farmer text-[10px] font-bold px-2 py-0.5 rounded-full">Farmer Hub</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-800 transition">لوحة تحكم المزارع المركزية</h3>
+          <p class="text-slate-500">إحصائيات المبيعات، طلبات التجار العاجلة، والمحاصيل النشطة.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/28_شاشة_إدارة_مخزون_المحاصيل_للمزارع.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-19</span><span class="badge-farmer text-[10px] font-bold px-2 py-0.5 rounded-full">Inventory</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-800 transition">شاشة إدارة مخزون ومحاصيل المزرعة</h3>
+          <p class="text-slate-500">جدول الكميات الجاهزة، المحجوز، وتعديل الأسعار وإيقاف العرض.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/29_معالج_إضافة_محصول_متعدد_الخطوات.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-20-22</span><span class="badge-farmer text-[10px] font-bold px-2 py-0.5 rounded-full">Add Crop Wizard</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-800 transition">معالج إضافة محصول متعدد الخطوات</h3>
+          <p class="text-slate-500">3 خطوات متسلسلة: الصنف، الكميات والتسعير، والصور وموقع GPS.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/07_طلبات_الشراء_الواردة.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-23</span><span class="badge-farmer text-[10px] font-bold px-2 py-0.5 rounded-full">Incoming Orders</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-800 transition">طلبات الشراء الواردة من التجار</h3>
+          <p class="text-slate-500">جدول الطلبات وتصفية الحالات (بانتظار الرد، مقبولة، مكتملة).</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/30_نافذة_القرار_بطلب_الشراء_للمزارع.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-24</span><span class="badge-farmer text-[10px] font-bold px-2 py-0.5 rounded-full">Order Decision Modal</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-800 transition">نافذة اتخاذ القرار بطلب الشراء</h3>
+          <p class="text-slate-500">خيارات المزارع الحاسمة: قبول وحجز الكمية، تفاوض، أو رفض مسبب.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/31_محفظة_الفرص_الاستثمارية_للمزارع.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-25</span><span class="badge-farmer text-[10px] font-bold px-2 py-0.5 rounded-full">Farmer Portfolio</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-800 transition">محفظة الفرص الاستثمارية للمزارع</h3>
+          <p class="text-slate-500">إدارة المشاريع المطروحة واستعراض عدد العروض المقدمة من المستثمرين.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/32_نموذج_طرح_فرصة_استثمارية_جديدة.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-26</span><span class="badge-farmer text-[10px] font-bold px-2 py-0.5 rounded-full">Create Project</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-800 transition">نموذج طرح فرصة ومروع استثماري جديد</h3>
+          <p class="text-slate-500">تحديد رأس المال، نسبة الأرباح، وإرفاق بصيرة الأرض لتدقيق المشرف.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/33_استعراض_عروض_المستثمرين_والمفاضلة.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-27</span><span class="badge-farmer text-[10px] font-bold px-2 py-0.5 rounded-full">Review Offers</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-800 transition">استعراض عروض المستثمرين والمفاضلة</h3>
+          <p class="text-slate-500">مقارنة مبالغ التمويل، جداول الدفعات، واختيار الشريك الأنسب.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/08_المساعد_الزراعي_الذكي_AI.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-28</span><span class="badge-farmer text-[10px] font-bold px-2 py-0.5 rounded-full">AI Agronomist</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-800 transition">المساعد الزراعي الذكي بالذكاء الاصطناعي</h3>
+          <p class="text-slate-500">شات فوري لاستشارات الري والتسميد المخصصة لمناخ الجوف.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/35_خريطة_تحديد_وتثبيت_موقع_المزرعة_GPS.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-30</span><span class="badge-farmer text-[10px] font-bold px-2 py-0.5 rounded-full">GPS Pinning</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-800 transition">خريطة تثبيت موقع المزرعة التفاعلية (GPS)</h3>
+          <p class="text-slate-500">إسقاط دبوس بوابة المزرعة ووصف طبيعة الطريق لوصول الشاحنات.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. منظومة التاجر -->
+    <section id="sec-trader" class="space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-black text-sm">4</span>
+          <div>
+            <h2 class="text-xl font-black text-slate-900">منظومة التاجر والمشتري (Trader Ecosystem)</h2>
+            <p class="text-xs text-slate-500">6 واجهات تشمل لوحة تحكم التاجر، البحث المتقدم، تتبع الطلبات، وتنسيق الشحن</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+        <a href="صفحات_الواجهات_المستقلة/09_لوحة_تحكم_التاجر.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-500 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-31</span><span class="badge-trader text-[10px] font-bold px-2 py-0.5 rounded-full">Trader Dashboard</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-700 transition">لوحة تحكم التاجر وصفقات الجملة</h3>
+          <p class="text-slate-500">إحصائيات المشتريات، الطلبات النشطة، وسجل التعاملات.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/36_البحث_المتقدم_وتصفية_محاصيل_الجملة_للتاجر.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-500 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-32</span><span class="badge-trader text-[10px] font-bold px-2 py-0.5 rounded-full">Wholesale Search</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-700 transition">البحث المتقدم وتصفية محاصيل الجملة</h3>
+          <p class="text-slate-500">فلترة متقدمة حسب الحمولة بالطن، نوع الري، والتعبئة.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/10_نافذة_تقديم_طلب_شراء.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-500 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-33</span><span class="badge-trader text-[10px] font-bold px-2 py-0.5 rounded-full">Order Modal</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-700 transition">نافذة إنشاء وإرسال طلب شراء للمزارع</h3>
+          <p class="text-slate-500">تحديد الكمية بالطن، حساب التكلفة التقديرية، وشروط الاستلام.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/37_شاشة_تتبع_طلبات_الشراء_مع_الإلغاء_المشروط.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-500 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-34</span><span class="badge-trader text-[10px] font-bold px-2 py-0.5 rounded-full">Orders Tracker</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-700 transition">تتبع طلبات الشراء مع الإلغاء المشروط</h3>
+          <p class="text-slate-500">متابعة موافقة المزارع، زر الإلغاء المباشر، والانتقال للشحن.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/38_نافذة_طلب_وتنسيق_الشحن_اللوجستي.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-500 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-35</span><span class="badge-trader text-[10px] font-bold px-2 py-0.5 rounded-full">Request Freight</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-700 transition">نافذة طلب وتنسيق الشحن اللوجستي</h3>
+          <p class="text-slate-500">ربط صفقة الشراء بشاحنة من أسطول الجوف وتحديد موعد التحميل.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/39_سجل_توثيق_استلام_الصفقات_الميدانية.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-500 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-36</span><span class="badge-trader text-[10px] font-bold px-2 py-0.5 rounded-full">Proof of Delivery</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-700 transition">سجل توثيق استلام الصفقات الميدانية</h3>
+          <p class="text-slate-500">إدخال وزن القبان الفعلي ورفع الوصل وتفعيل التقييم المشروط.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. منظومة المستثمر -->
+    <section id="sec-investor" class="space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-blue-700 text-white flex items-center justify-center font-black text-sm">5</span>
+          <div>
+            <h2 class="text-xl font-black text-slate-900">منظومة المستثمر الزراعي (Investor Ecosystem)</h2>
+            <p class="text-xs text-slate-500">4 واجهات تشمل لوحة تحكم المحفظة، البحث المتقدم، وتقديم العروض الاستثمارية</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        <a href="صفحات_الواجهات_المستقلة/40_لوحة_تحكم_المستثمر_الزراعي.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-37</span><span class="badge-investor text-[10px] font-bold px-2 py-0.5 rounded-full">Investor Hub</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-blue-700 transition">لوحة تحكم المستثمر الزراعي</h3>
+          <p class="text-slate-500">متابعة مراحل نمو المحاصيل الممولة، الأرباح، ومحفظة المشاريع.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/41_البحث_المتقدم_عن_فرص_الاستثمار_الزراعي.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-38</span><span class="badge-investor text-[10px] font-bold px-2 py-0.5 rounded-full">Investment Filter</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-blue-700 transition">البحث المتقدم عن فرص الاستثمار</h3>
+          <p class="text-slate-500">تصفية حسب رأس المال والعائد المتوقع وتوفر الآبار وصكوك الأرض.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/42_نافذة_تقديم_مقترح_استثماري_مع_الشروط.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-39</span><span class="badge-investor text-[10px] font-bold px-2 py-0.5 rounded-full">Proposal Dialog</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-blue-700 transition">نافذة تقديم مقترح استثماري رسمي</h3>
+          <p class="text-slate-500">تحديد مبلغ التمويل، نسبة الأرباح، وجدولة صرف الدفعات.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/43_شاشة_تتبع_عروض_الاستثمار_الزراعي.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-40</span><span class="badge-investor text-[10px] font-bold px-2 py-0.5 rounded-full">Proposals Tracker</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-blue-700 transition">تتبع عروض الاستثمار الزراعي</h3>
+          <p class="text-slate-500">متابعة حالة قبول المزارعين، إلغاء العروض المعلقة، وتنزيل العقود.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. منظومة الناقل -->
+    <section id="sec-carrier" class="space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-purple-700 text-white flex items-center justify-center font-black text-sm">6</span>
+          <div>
+            <h2 class="text-xl font-black text-slate-900">منظومة الناقل والأسطول (Carrier & Fleet Ecosystem)</h2>
+            <p class="text-xs text-slate-500">5 واجهات تشمل إدارة المركبة، خريطة المسارات، وإدارة طلبات الشحن</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+        <a href="صفحات_الواجهات_المستقلة/12_بوابة_الناقل_وإدارة_الشاحنة.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-purple-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-41</span><span class="badge-carrier text-[10px] font-bold px-2 py-0.5 rounded-full">Fleet Hub</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-purple-700 transition">لوحة تحكم الناقل وجاهزية المركبة</h3>
+          <p class="text-slate-500">حالة الجاهزية الحية، الرحلات الجارية، والطلبات الواردة.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/44_شاشة_إدارة_بيانات_المركبة_والحمولة_للناقل.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-purple-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-42</span><span class="badge-carrier text-[10px] font-bold px-2 py-0.5 rounded-full">Vehicle Specs</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-purple-700 transition">إدارة مواصفات المركبة والحمولة بالطن</h3>
+          <p class="text-slate-500">أقصى وزن حمولة، مواصفات وحدة التبريد، وكروت التشغيل.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/45_خريطة_نطاقات_تغطية_النقل_والمديريات.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-purple-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-43</span><span class="badge-carrier text-[10px] font-bold px-2 py-0.5 rounded-full">Coverage Map</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-purple-700 transition">خريطة نطاقات تغطية النقل والمديريات</h3>
+          <p class="text-slate-500">تحديد مديريات التحميل بالجوف والأسواق المركزية بالمحافظات.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/46_شاشة_إدارة_طلبات_النقل_الواردة_للناقل.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-purple-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-44</span><span class="badge-carrier text-[10px] font-bold px-2 py-0.5 rounded-full">Freight Requests</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-purple-700 transition">إدارة وتنسيق طلبات النقل الواردة</h3>
+          <p class="text-slate-500">متابعة طلبات التجار لحجز الشاحنات ومواقع التحميل من المزارع.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/47_نافذة_جدولة_وتأكيد_موعد_النقل_أو_الاعتذار.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-purple-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-45</span><span class="badge-carrier text-[10px] font-bold px-2 py-0.5 rounded-full">Schedule Modal</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-purple-700 transition">نافذة تأكيد موعد النقل أو الاعتذار</h3>
+          <p class="text-slate-500">تأكيد موعد وصول الشاحنة للمزرعة أو الاعتذار لسبب تشغيلي.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 7. الخدمات المشتركة -->
+    <section id="sec-shared" class="space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-black text-sm">7</span>
+          <div>
+            <h2 class="text-xl font-black text-slate-900">المنظومة المشتركة للخدمات والأمان (Shared System Services)</h2>
+            <p class="text-xs text-slate-500">5 واجهات تشمل الشات، الإشعارات، التوثيق KYC، البلاغات، والتقييم المشروط</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+        <a href="صفحات_الواجهات_المستقلة/13_المحادثة_الفورية_بين_الأطراف.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-46</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">Internal Chat</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">المحادثة الفورية وبطاقات الصفقات</h3>
+          <p class="text-slate-500">شات داخلي بين المزارع والتاجر والناقل مع كروت ملخص الصفقات.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/48_مركز_الإشعارات_والتنبيهات_المبوب.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-47</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">Notification Center</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">مركز الإشعارات والتنبيهات المبوب</h3>
+          <p class="text-slate-500">تنبيهات طلبات الشراء، عروض التمويل، ومواعيد النقل والطقس.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/15_طلب_توثيق_الحساب_KYC.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-48</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">KYC Verification</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">شاشة طلب توثيق الحساب المهني (KYC)</h3>
+          <p class="text-slate-500">رفع صكوك الملكية والسجلات التجارية للحصول على شارة التوثيق.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/49_شاشة_تقديم_بلاغ_أو_شكوى_ونزاع_مع_الأدلة.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-red-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-49</span><span class="badge-admin text-[10px] font-bold px-2 py-0.5 rounded-full">Dispute Filing</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-red-700 transition">تقديم بلاغ أو شكوى ونزاع مع الأدلة</h3>
+          <p class="text-slate-500">رفع نزاع رسمي حول جودة المحصول أو الوزن مع إرفاق الصور والوصولات.</p>
+        </a>
+        <a href="صفحات_الواجهات_المستقلة/50_نافذة_تقييم_المعاملة_المكتملة_المشروطة.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-500 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-50</span><span class="badge-trader text-[10px] font-bold px-2 py-0.5 rounded-full">Conditional Rating</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-700 transition">نافذة تقييم المعاملة المكتملة المشروطة</h3>
+          <p class="text-slate-500">تقييم النجوم لمعايير الجودة والموازين لا يتاح إلا بعد استلام الشحنة.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 8. الإدارة العليا -->
+    <section id="sec-admin" class="space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center font-black text-sm">8</span>
+          <div>
+            <h2 class="text-xl font-black text-slate-900">لوحة الإدارة العليا والرقابة (Admin Control Panel)</h2>
+            <p class="text-xs text-slate-500">الواجهة المركزية الشاملة لمدير المنصة ومراقبة جودة الذكاء الاصطناعي</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <a href="صفحات_الواجهات_المستقلة/14_لوحة_تحكم_المشرف_العام.html" target="_blank" class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-800 transition group space-y-3">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-51</span><span class="badge-admin text-[10px] font-bold px-2 py-0.5 rounded-full">Admin Master Hub</span></div>
+          <h3 class="font-black text-slate-900 text-base group-hover:text-slate-800 transition">لوحة تحكم المشرف العام وتدقيق المنصة</h3>
+          <p class="text-slate-500 leading-relaxed">
+            مراقبة مؤشرات الإنتاج في 12 مديرية بالجوف، اعتماد طلبات توثيق الحسابات (KYC)، حسم نزاعات التجار والمزارعين، ومراقبة جودة ردود المساعد الزراعي الذكي.
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 9. الواجهات الشرطية، الحالات الاستثنائية، والنوافذ اللحظية  -->
+    <!-- ======================================================== -->
+    <section id="sec-conditional" class="space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-black text-sm">9</span>
+          <div>
+            <h2 class="text-xl font-black text-slate-900">الواجهات الشرطية، الحالات الاستثنائية، والنوافذ اللحظية (Conditional & Triggered UI States)</h2>
+            <p class="text-xs text-slate-500">8 واجهات ونوافذ منبثقة تظهر فقط عند وقوع أحداث محددة (إلغاء، إشعارات، وضع أوفلاين، معاينة صكوك)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        
+        <!-- UI-51 Modal -->
+        <a href="صفحات_الواجهات_المستقلة/51_نافذة_تأكيد_إلغاء_طلب_الشراء.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-500 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-Modal 1</span><span class="badge-trigger text-[10px] font-bold px-2 py-0.5 rounded-full">Cancel Modal</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-700 transition">نافذة تأكيد إلغاء طلب الشراء</h3>
+          <p class="text-slate-500 leading-relaxed">تنبثق عند رغبة التاجر بإلغاء الطلب مع تحديد السبب وإشعار المزارع.</p>
+        </a>
+
+        <!-- UI-52 Success -->
+        <a href="صفحات_الواجهات_المستقلة/52_شاشة_نجاح_إرسال_المعاملة_والرقم_المرجعي.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-State 2</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">Success State</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">شاشة نجاح العملية والرقم المرجعي</h3>
+          <p class="text-slate-500 leading-relaxed">تظهر فور إرسال الطلب أو نشر المحصول مع كود المعاملة #ORD.</p>
+        </a>
+
+        <!-- UI-53 Lightbox -->
+        <a href="صفحات_الواجهات_المستقلة/53_نافذة_معاينة_الوثائق_والصكوك_المكبرة_Lightbox.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-Modal 3</span><span class="badge-investor text-[10px] font-bold px-2 py-0.5 rounded-full">Doc Lightbox</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-blue-700 transition">معاينة الوثائق والصكوك بملء الشاشة</h3>
+          <p class="text-slate-500 leading-relaxed">تنبثق عند النقر على بصائر الأراضي وشهادات الفحص لمعاينتها بدقة.</p>
+        </a>
+
+        <!-- UI-54 Empty -->
+        <a href="صفحات_الواجهات_المستقلة/54_شاشة_الحالات_الفارغة_Empty_State.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-500 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-State 4</span><span class="badge-trigger text-[10px] font-bold px-2 py-0.5 rounded-full">Empty States</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-slate-800 transition">شاشات الحالات الفارغة من البيانات</h3>
+          <p class="text-slate-500 leading-relaxed">تظهر عند عدم وجود طلبات جديدة، أو عدم العثور على نتائج بحث.</p>
+        </a>
+
+        <!-- UI-55 Offline -->
+        <a href="صفحات_الواجهات_المستقلة/55_شاشة_وضع_انقطاع_الإنترنت_الميداني_Offline.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-State 5</span><span class="badge-trigger text-[10px] font-bold px-2 py-0.5 rounded-full">Offline Mode</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-amber-700 transition">وضع عدم الاتصال الميداني (Offline)</h3>
+          <p class="text-slate-500 leading-relaxed">تظهر عند ضعف شبكة الهاتف في مزارع الجوف مع الحفظ المحلي PWA.</p>
+        </a>
+
+        <!-- UI-56 Toasts -->
+        <a href="صفحات_الواجهات_المستقلة/56_نافذة_الإشعار_المنبثق_اللحظي_Toast_Banner.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-purple-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-Toast 6</span><span class="badge-carrier text-[10px] font-bold px-2 py-0.5 rounded-full">Push Toasts</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-purple-700 transition">نوافذ الإشعارات المنبثقة اللحظية</h3>
+          <p class="text-slate-500 leading-relaxed">تنبثق أعلى الشاشة فور وصول صفقة جديدة، رسالة شات، أو تنبيه صقيع.</p>
+        </a>
+
+        <!-- UI-57 404 -->
+        <a href="صفحات_الواجهات_المستقلة/57_شاشة_الخطأ_404_الصفحة_غير_موجودة.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-red-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-State 7</span><span class="badge-admin text-[10px] font-bold px-2 py-0.5 rounded-full">404 Error</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-red-700 transition">شاشة الخطأ 404 (الصفحة غير موجودة)</h3>
+          <p class="text-slate-500 leading-relaxed">تظهر عند محاولة فتح محصول منتهي أو رابط مفقود لإعادة توجيه الزائر.</p>
+        </a>
+
+        <!-- UI-58 AI Disclaimer -->
+        <a href="صفحات_الواجهات_المستقلة/58_نافذة_إقرار_إخلاء_المسؤولية_للمساعد_الذكي.html" target="_blank" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-600 transition group space-y-2">
+          <div class="flex items-center justify-between"><span class="font-mono text-slate-400 font-bold">UI-Modal 8</span><span class="badge-portal text-[10px] font-bold px-2 py-0.5 rounded-full">AI Disclaimer</span></div>
+          <h3 class="font-black text-slate-900 text-sm group-hover:text-emerald-800 transition">إقرار إخلاء المسؤولية للمساعد الذكي</h3>
+          <p class="text-slate-500 leading-relaxed">تنبثق إجبارياً للمزارع قبل أول استشارة للتأكيد على مراجعة المرشد.</p>
+        </a>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto pt-8 border-t border-slate-200 text-center text-xs text-slate-400">
+    منظومة واجهات منصة الجوف الزراعية الذكية © 2026 - جاهزة للاستيراد المباشر في Figma via <span class="font-bold text-slate-600">html.to.design</span>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+﻿DRAWING at paragraph 140: Text = يجب أن يتمكن المزارع من قبول أو رفض طلبات الاستثمار المقدمة من المستثمرين.
+   Followed by: عالية
+   Preceded by: FR-22
+DRAWING at paragraph 535: Text = 
+   Followed by:  
+   Preceded by: 
+DRAWING at paragraph 536: Text =  
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 539: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 540: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 543: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 544: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 545: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 547: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 549: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 550: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 551: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 560: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 563: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 566: Text =    
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 568: Text = 
+   Followed by: عرض طلبات الشراءعرض طلبات الشراء
+   Preceded by: 
+DRAWING at paragraph 569: Text = عرض طلبات الشراءعرض طلبات الشراء
+   Followed by: عرض طلبات الشراء
+   Preceded by: 
+DRAWING at paragraph 573: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 575: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 577: Text = 
+   Followed by:  
+   Preceded by: 
+DRAWING at paragraph 584: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 593: Text = 
+   Followed by:  
+   Preceded by: 
+DRAWING at paragraph 596: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 599: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 603: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 616: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 624: Text =    
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 625: Text = 
+   Followed by: 
+   Preceded by:    
+DRAWING at paragraph 626: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 627: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 637: Text =   
+   Followed by:  
+   Preceded by: 
+DRAWING at paragraph 641: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 642: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 645: Text = 
+   Followed by: 
+   Preceded by: 
+DRAWING at paragraph 646: Text = 
+   Followed by: 
+   Preceded by: 

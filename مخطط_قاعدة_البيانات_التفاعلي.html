@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مخطط قاعدة بيانات منصة الجوف الزراعية الذكية (مبني على وثيقة التحليل والـ 51 واجهة)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+    body { font-family: 'Cairo', sans-serif; }
+    .table-card { transition: all 0.25s ease-in-out; }
+    .table-card:hover { transform: translateY(-3px); border-color: rgba(16, 185, 129, 0.4); }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 p-4 md:p-8 antialiased selection:bg-emerald-500 selection:text-white min-h-screen">
+
+  <!-- Header Section -->
+  <div class="max-w-7xl mx-auto mb-8">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-slate-800 pb-6">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 text-xs font-bold mb-3 shadow-inner">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>منصة الجوف للتسويق والاستثمار الزراعي الذكية | Al-Jawf Agri-Platform</span>
+        </div>
+        <h1 class="text-2xl md:text-4xl font-black text-white tracking-tight">
+          المخطط الهيكلي العلائقي المكتمل لقاعدة البيانات (Comprehensive ERD)
+        </h1>
+        <p class="text-slate-400 text-sm md:text-base mt-2 max-w-3xl leading-relaxed">
+          تم تصميم هذا المخطط بدقة هندسية شاملة تجمع بين <strong>وثيقة التحليل الهندسية (المتطلبات الوظيفية FR-01 إلى FR-53 وقواعد العمل)</strong> وبين <strong>كافة تفاصيل وحقول الـ 51 شاشة وواجهة</strong> المعتمدة للمنصة.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap lg:flex-nowrap items-center gap-3">
+        <div class="px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-center">
+          <div class="text-2xl font-black text-emerald-400">23</div>
+          <div class="text-[11px] text-slate-400 font-medium">جدول علائقي</div>
+        </div>
+        <div class="px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-center">
+          <div class="text-2xl font-black text-amber-400">51</div>
+          <div class="text-[11px] text-slate-400 font-medium">واجهة مغطاة 100%</div>
+        </div>
+        <div class="px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-center">
+          <div class="text-2xl font-black text-blue-400">45+</div>
+          <div class="text-[11px] text-slate-400 font-medium">علاقة أجنبية (FK)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual ERD Image Presentation Card -->
+    <div class="mt-8 bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-2xl overflow-hidden relative">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 px-2">
+        <div class="flex items-center gap-3">
+          <span class="flex h-3 w-3 relative">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+          </span>
+          <h2 class="text-base font-bold text-white">المخطط الكينوني المرئي المعتمد (Visual Architecture Schematic)</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-slate-400 bg-slate-800/80 px-3 py-1 rounded-lg">JPG عالي الدقة</span>
+          <a href="مخطط_قاعدة_البيانات.jpg" target="_blank" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-1.5 rounded-lg transition-colors flex items-center gap-1.5">
+            <span>فتح الصورة بحجمها الكامل</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-slate-800/90 bg-slate-950 flex items-center justify-center p-2">
+        <img src="مخطط_قاعدة_البيانات.jpg" alt="Database Architecture Schema" class="w-full h-auto object-contain max-h-[600px] rounded-xl hover:scale-[1.01] transition-transform duration-300 cursor-zoom-in" onclick="window.open(this.src, '_blank')">
+      </div>
+      <div class="mt-3 px-2 flex flex-wrap justify-between items-center text-xs text-slate-400">
+        <span>💡 يوضح الرسم العلاقات بين الوحدات السبع: المستخدمين، المحاصيل والمزارع، الطلبات، الاستثمار، النقل، الشات والتقييمات، والذكاء الاصطناعي.</span>
+        <span class="text-emerald-400">انقر على الصورة في أي وقت للتكبير</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modules Navigation Filter -->
+  <div class="max-w-7xl mx-auto mb-8">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-sm font-bold text-slate-300">تصفح الجداول بحسب الأقسام الوظيفية في الواجهات والتحليل:</h3>
+    </div>
+    <div class="flex flex-wrap gap-2" id="filterTabs">
+      <button onclick="filterModule('all')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-lg shadow-emerald-900/40">جميع الجداول (23)</button>
+      <button onclick="filterModule('auth')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700">1. الحسابات والأمان (FR-01 إلى FR-06)</button>
+      <button onclick="filterModule('crops')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700">2. المحاصيل ومزارع الجوف (FR-07 إلى FR-11)</button>
+      <button onclick="filterModule('orders')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700">3. طلبات الشراء والصفقات (FR-12, FR-15)</button>
+      <button onclick="filterModule('investment')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700">4. الاستثمار والتمويل (FR-17 إلى FR-23)</button>
+      <button onclick="filterModule('logistics')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700">5. الأسطول والنقل الزراعي (FR-26 إلى FR-32)</button>
+      <button onclick="filterModule('comm')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700">6. المحادثات والتقييم والشكاوى (FR-33 إلى FR-39)</button>
+      <button onclick="filterModule('ai_admin')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700">7. المساعد الذكي والرقابة (FR-40 إلى FR-53)</button>
+    </div>
+  </div>
+
+  <!-- Detailed Tables Grid -->
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="tablesGrid">
+
+    <!-- 1. users -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="auth">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">CORE AUTH</span>
+            <h4 class="text-lg font-black text-white font-mono">users</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-emerald-950 text-emerald-300 border border-emerald-800/50">UI-02, UI-03, UI-15</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">حسابات المنصة الموحدة مع حفظ بيانات المديرية والصلاحيات وإعدادات الخصوصية.</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">full_name</span><span class="text-slate-400">VARCHAR(150)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-blue-400 font-bold">phone</span><span class="text-blue-300">VARCHAR(20) [UQ]</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">role</span><span class="text-purple-400">ENUM (farmer/trader/...)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">status</span><span class="text-purple-400">active | suspended</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-emerald-400">is_verified</span><span class="text-slate-400">BOOLEAN (الشارة الزرقاء)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">district</span><span class="text-slate-400">VARCHAR (مديرية الجوف)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">allow_phone_display</span><span class="text-slate-400">BOOLEAN [FR-14, 31]</span></div>
+          <div class="flex justify-between py-1"><span class="text-red-400">deleted_at</span><span class="text-slate-400">TIMESTAMP (Soft Delete)</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>يطبق شرط NFR-15 (عدم الحذف الفيزيائي)</span>
+        <span class="text-emerald-400 font-bold">FR-01 إلى FR-05</span>
+      </div>
+    </div>
+
+    <!-- 2. kyc_verifications -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="auth">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">COMPLIANCE</span>
+            <h4 class="text-lg font-black text-white font-mono">kyc_verifications</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-blue-950 text-blue-300 border border-blue-800/50">UI-29, UI-33</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">ملفات وطلبات التوثيق المهني للمزارع والتاجر والناقل والمستثمر.</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 user_id</span><span class="text-slate-400">BIGINT (FK -> users)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">id_card_front_url</span><span class="text-slate-400">VARCHAR(255)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">document_type</span><span class="text-purple-400">land_deed | comm_reg | lic</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">document_file_url</span><span class="text-slate-400">VARCHAR(255)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">status</span><span class="text-purple-400">pending | approved | rej</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 reviewed_by</span><span class="text-slate-400">BIGINT (FK -> users)</span></div>
+          <div class="flex justify-between py-1"><span class="text-slate-200">rejection_reason</span><span class="text-slate-400">TEXT</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>وثائق الملكية ورخص القيادة</span>
+        <span class="text-emerald-400 font-bold">FR-06</span>
+      </div>
+    </div>
+
+    <!-- 3. otp_codes -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="auth">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">SECURITY</span>
+            <h4 class="text-lg font-black text-white font-mono">otp_codes</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-slate-800 text-slate-300">UI-04</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">إدارة وتدقيق رموز التحقق المرسلة للهواتف للدخول واستعادة الحساب.</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">phone</span><span class="text-slate-400">VARCHAR(20)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-emerald-400 font-bold">otp_code</span><span class="text-slate-400">VARCHAR(6)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">purpose</span><span class="text-purple-400">register | reset_pass</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">is_used</span><span class="text-slate-400">BOOLEAN DEFAULT FALSE</span></div>
+          <div class="flex justify-between py-1"><span class="text-slate-200">expires_at</span><span class="text-red-400">TIMESTAMP (صلاحية 5 دقائق)</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>التحقق عبر الرسائل القصيرة OTP</span>
+        <span class="text-emerald-400 font-bold">FR-03</span>
+      </div>
+    </div>
+
+    <!-- 4. farm_locations -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="crops">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">GIS & MAPS</span>
+            <h4 class="text-lg font-black text-white font-mono">farm_locations</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-emerald-950 text-emerald-300 border border-emerald-800/50">UI-15, UI-22</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">مواقع مزارع الجوف المحددة بنظام GPS وإعدادات إظهار الموقع.</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 farmer_id</span><span class="text-slate-400">BIGINT (FK -> users)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">farm_name</span><span class="text-slate-400">VARCHAR(150)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-emerald-400">district</span><span class="text-slate-300">الحزم / الخلق / المتون...</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">latitude</span><span class="text-slate-400">DECIMAL(10,8) (GPS)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">longitude</span><span class="text-slate-400">DECIMAL(11,8) (GPS)</span></div>
+          <div class="flex justify-between py-1"><span class="text-slate-200">location_privacy</span><span class="text-purple-400">public | deal_only</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>تثبيت المزرعة بالـ GPS على الخريطة</span>
+        <span class="text-emerald-400 font-bold">FR-24, FR-25</span>
+      </div>
+    </div>
+
+    <!-- 5. categories -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="crops">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">LOOKUP</span>
+            <h4 class="text-lg font-black text-white font-mono">categories</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-amber-950 text-amber-300 border border-amber-800/50">UI-05</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">تصنيفات المحاصيل (حبوب وقمح الجوف، تمور، فواكه، خضار، أعلاف).</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">SERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">name_ar</span><span class="text-slate-400">VARCHAR(100)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-blue-400">slug</span><span class="text-slate-400">VARCHAR(100) [UQ]</span></div>
+          <div class="flex justify-between py-1"><span class="text-slate-200">icon_url</span><span class="text-slate-400">VARCHAR(255)</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>شجرة التصنيفات الزراعية</span>
+        <span class="text-emerald-400 font-bold">FR-07, FR-09</span>
+      </div>
+    </div>
+
+    <!-- 6. products -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="crops">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">INVENTORY</span>
+            <h4 class="text-lg font-black text-white font-mono">products</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-amber-950 text-amber-300 border border-amber-800/50">UI-05, UI-06, UI-11</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">عروض المحاصيل والكميات والأسعار وطرق الري ودرجات الجودة.</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 farmer_id</span><span class="text-slate-400">BIGINT (FK -> users)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 category_id</span><span class="text-slate-400">INT (FK -> categories)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 farm_location_id</span><span class="text-slate-400">BIGINT (FK -> farm_locations)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">title & crop_variety</span><span class="text-slate-400">اسم المحصول وصنفه</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-emerald-400">quantity_available</span><span class="text-slate-300">DECIMAL(12,2)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">min_order_quantity</span><span class="text-slate-400">DECIMAL (أقل كمية للطلب)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">unit</span><span class="text-slate-400">كيس / طن / سلة / كرتون</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-emerald-400">price_per_unit</span><span class="text-slate-300">DECIMAL(12,2)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">quality_grade</span><span class="text-purple-400">درجة أولى / ممتازة</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">harvest_date</span><span class="text-slate-400">DATE (تاريخ القطف)</span></div>
+          <div class="flex justify-between py-1"><span class="text-slate-200">status</span><span class="text-purple-400">available | sold_out | draft</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>مأخوذة من حقول UI-11 ونموذج إضافة محصول</span>
+        <span class="text-emerald-400 font-bold">FR-07, FR-08</span>
+      </div>
+    </div>
+
+    <!-- 7. purchase_orders -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="orders">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">COMMERCE</span>
+            <h4 class="text-lg font-black text-white font-mono">purchase_orders</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-blue-950 text-blue-300 border border-blue-800/50">UI-12, UI-17, UI-18</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">طلبات الشراء بين التاجر والمزارع وتفاصيل التسليم المشروطة.</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-blue-400 font-bold">order_number</span><span class="text-slate-400">VARCHAR(50) [UQ]</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 trader_id</span><span class="text-slate-400">BIGINT (FK -> users)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 farmer_id</span><span class="text-slate-400">BIGINT (FK -> users)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 product_id</span><span class="text-slate-400">BIGINT (FK -> products)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">requested_quantity</span><span class="text-emerald-400">DECIMAL(12,2)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">total_estimated_amount</span><span class="text-emerald-400">DECIMAL(14,2)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-purple-400 font-bold">status</span><span class="text-slate-300">pending | accepted | rej...</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">delivery_location_type</span><span class="text-slate-400">on_farm | specific_point</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">needs_transport</span><span class="text-slate-400">BOOLEAN (ربط مع ناقل)</span></div>
+          <div class="flex justify-between py-1"><span class="text-red-400">cancel_reason</span><span class="text-slate-400">TEXT (متاح للمعلق فقط)</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>قاعدة: زر الإلغاء نشط فقط في pending</span>
+        <span class="text-emerald-400 font-bold">FR-12, FR-15</span>
+      </div>
+    </div>
+
+    <!-- 8. investment_opportunities -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="investment">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">AGRI-VENTURES</span>
+            <h4 class="text-lg font-black text-white font-mono">investment_opportunities</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-indigo-950 text-indigo-300 border border-indigo-800/50">UI-07, UI-08, UI-13</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">الفرص الاستثمارية الزراعية المعروضة من المزارعين ومواصفات التمويل.</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 farmer_id</span><span class="text-slate-400">BIGINT (FK -> users)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 farm_location_id</span><span class="text-slate-400">BIGINT (FK -> farm_locations)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">project_title</span><span class="text-slate-300 font-bold">VARCHAR(200)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">target_crop</span><span class="text-slate-400">المحصول المستهدف</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">total_area & unit</span><span class="text-slate-400">هكتار / لبنة / معاد</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-emerald-400">required_capital</span><span class="text-slate-300">DECIMAL(14,2)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">duration_months</span><span class="text-slate-400">INT (المدة بالأشهر)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">partnership_type</span><span class="text-purple-400">نسبة أرباح | مناصفة</span></div>
+          <div class="flex justify-between py-1"><span class="text-slate-200">status</span><span class="text-purple-400">open | funded | closed</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>مأخوذة من حقول UI-13 و UI-08</span>
+        <span class="text-emerald-400 font-bold">FR-17, FR-18</span>
+      </div>
+    </div>
+
+    <!-- 9. investment_proposals -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="investment">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">INVESTOR OFFERS</span>
+            <h4 class="text-lg font-black text-white font-mono">investment_proposals</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-indigo-950 text-indigo-300 border border-indigo-800/50">UI-20, UI-21</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">طلبات وعروض الاستثمار المقدمة من المستثمرين وقرار المزارع.</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 opportunity_id</span><span class="text-slate-400">BIGINT (FK -> opps)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 investor_id</span><span class="text-slate-400">BIGINT (FK -> users)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-emerald-400">proposed_amount</span><span class="text-slate-300">DECIMAL(14,2)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">mechanism</span><span class="text-purple-400">تمويل موسمي | شراكة</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-purple-400 font-bold">status</span><span class="text-slate-300">pending | accepted | rej</span></div>
+          <div class="flex justify-between py-1"><span class="text-slate-200">investor_terms_notes</span><span class="text-slate-400">TEXT</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>مأخوذة من نموذج UI-20 ومتابعة UI-21</span>
+        <span class="text-emerald-400 font-bold">FR-20, FR-22</span>
+      </div>
+    </div>
+
+    <!-- 10. carrier_vehicles -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="logistics">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">FLEET</span>
+            <h4 class="text-lg font-black text-white font-mono">carrier_vehicles</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-orange-950 text-orange-300 border border-orange-800/50">UI-09, UI-23</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">بيانات شاحنات ومركبات أسطول النقل الزراعي بالجوف والحمولات.</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 carrier_id</span><span class="text-slate-400">BIGINT (FK -> users)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">vehicle_type</span><span class="text-purple-400">دينا | قلاب | براد | وانيت</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-blue-400 font-bold">plate_number</span><span class="text-slate-300">VARCHAR(50) [UQ]</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-emerald-400">max_payload_tons</span><span class="text-slate-300">DECIMAL(8,2)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">is_refrigerated</span><span class="text-slate-400">BOOLEAN (تبريد للمحاصيل)</span></div>
+          <div class="flex justify-between py-1"><span class="text-slate-200">availability_status</span><span class="text-purple-400">available | on_trip</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>مأخوذة من حقول UI-23 وإدارة المركبة</span>
+        <span class="text-emerald-400 font-bold">FR-27, FR-32</span>
+      </div>
+    </div>
+
+    <!-- 11. carrier_coverage_routes -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="logistics">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">ROUTES</span>
+            <h4 class="text-lg font-black text-white font-mono">carrier_coverage_routes</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-orange-950 text-orange-300 border border-orange-800/50">UI-24</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">خطوط سير الشاحنات بين مديريات الجوف والمحافظات الأخرى (صنعاء، مأرب، عدن).</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 vehicle_id</span><span class="text-slate-400">BIGINT (FK -> vehicles)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">origin_district</span><span class="text-slate-400">الحزم / برط / المتون</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">destination_gov</span><span class="text-slate-400">صنعاء / مأرب / حضرموت</span></div>
+          <div class="flex justify-between py-1"><span class="text-slate-200">is_inter_governorate</span><span class="text-slate-400">BOOLEAN</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>مأخوذة من خريطة تغطية UI-24</span>
+        <span class="text-emerald-400 font-bold">FR-28</span>
+      </div>
+    </div>
+
+    <!-- 12. freight_requests -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="logistics">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">SHIPPING</span>
+            <h4 class="text-lg font-black text-white font-mono">freight_requests</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-orange-950 text-orange-300 border border-orange-800/50">UI-25, UI-35</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">طلبات نقل وشحن المحاصيل الواردة للناقل من التاجر أو المزارع.</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-blue-400">freight_number</span><span class="text-slate-400">VARCHAR(50) [UQ]</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 requester_id</span><span class="text-slate-400">BIGINT (FK -> users)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 carrier_id</span><span class="text-slate-400">BIGINT (FK -> users)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 order_id</span><span class="text-slate-400">BIGINT (FK -> purchase_orders)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">pickup_location</span><span class="text-slate-400">موقع المزرعة بالجوف</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">dropoff_location</span><span class="text-slate-400">سوق الجملة / المستودع</span></div>
+          <div class="flex justify-between py-1"><span class="text-purple-400 font-bold">status</span><span class="text-slate-300">pending | accepted | in_transit</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>مأخوذة من نافذة حجز الشاحنة UI-25</span>
+        <span class="text-emerald-400 font-bold">FR-30, FR-31</span>
+      </div>
+    </div>
+
+    <!-- 13. conversations & messages -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="comm">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">MESSAGING</span>
+            <h4 class="text-lg font-black text-white font-mono">conversations & messages</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-teal-950 text-teal-300 border border-teal-800/50">UI-26</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">المحادثات الفورية المشفرة بين الأطراف مع ربط السياق (محصول/طلب/استثمار).</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 user_one_id & user_two_id</span><span class="text-slate-400">BIGINT (FK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">context_type</span><span class="text-purple-400">order | opp | freight | gen</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">context_id</span><span class="text-slate-400">BIGINT (رقم المعاملة)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">message_body</span><span class="text-slate-300">TEXT (نص الرسالة)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">attachment_url</span><span class="text-slate-400">VARCHAR (صور/مواقع)</span></div>
+          <div class="flex justify-between py-1"><span class="text-slate-200">is_read</span><span class="text-slate-400">BOOLEAN [FR-16]</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>شات داخلي فوري آمن ومحمي</span>
+        <span class="text-emerald-400 font-bold">FR-13, FR-35, FR-36</span>
+      </div>
+    </div>
+
+    <!-- 14. reviews_ratings -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="comm">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">TRUST & REPUTATION</span>
+            <h4 class="text-lg font-black text-white font-mono">reviews_ratings</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-yellow-950 text-yellow-300 border border-yellow-800/50">UI-30</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">تقييم التعاملات الموثقة وفق المعايير الثلاثة المحددة بواجهة UI-30.</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 deal_id & context_type</span><span class="text-slate-400">معاملة موثقة مكتملة</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 reviewer_id & reviewee_id</span><span class="text-slate-400">BIGINT (FK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">rating_overall</span><span class="text-slate-300">SMALLINT (1-5 نجوم)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">rating_quality</span><span class="text-slate-400">مطابقة الجودة (1-5)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">rating_punctuality</span><span class="text-slate-400">الالتزام بالمواعيد (1-5)</span></div>
+          <div class="flex justify-between py-1"><span class="text-emerald-400">is_verified_deal</span><span class="text-slate-400">BOOLEAN (شرط إلزامي)</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>قاعدة: يمنع التقييم إلا بعد اكتمال صفقة</span>
+        <span class="text-emerald-400 font-bold">FR-33, FR-34</span>
+      </div>
+    </div>
+
+    <!-- 15. complaints -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="comm">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">DISPUTES</span>
+            <h4 class="text-lg font-black text-white font-mono">complaints</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-red-950 text-red-300 border border-red-800/50">UI-28, UI-35</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">إدارة الشكاوى والنزاعات المرفوعة لمشرف المنصة مع الأدلة وقرار الإدارة.</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 complainant_id</span><span class="text-slate-400">BIGINT (الشاكي)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 against_user_id</span><span class="text-slate-400">BIGINT (المشكو فيه)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">complaint_type</span><span class="text-purple-400">جودة | تأخير | احتيال | AI</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">evidence_file_url</span><span class="text-slate-400">VARCHAR (صور/وثائق)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-purple-400 font-bold">status</span><span class="text-slate-300">new | in_review | resolved</span></div>
+          <div class="flex justify-between py-1"><span class="text-slate-200">admin_decision</span><span class="text-slate-400">TEXT (قرار المشرف)</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>مأخوذة من نموذج الشكاوى UI-28</span>
+        <span class="text-emerald-400 font-bold">FR-39, FR-41</span>
+      </div>
+    </div>
+
+    <!-- 16. ai_chat_sessions & ai_messages -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="ai_admin">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">VISION AI</span>
+            <h4 class="text-lg font-black text-white font-mono">ai_messages</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-teal-950 text-teal-300 border border-teal-800/50">UI-14, UI-36</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">استشارات المساعد الزراعي الذكي وتشخيص آفات محاصيل الجوف بالصور.</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 farmer_id & session_id</span><span class="text-slate-400">BIGINT (FK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">sender_role</span><span class="text-purple-400">user | assistant</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">image_url</span><span class="text-slate-400">صورة الورقة/الآفة المصابة</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-emerald-400 font-bold">plant_disease_name</span><span class="text-slate-300">اسم المرض / الآفة</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">confidence_rate</span><span class="text-slate-400">DECIMAL (نسبة التأكد)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">has_disclaimer</span><span class="text-slate-400">BOOLEAN (تنبيه إخلاء المسؤولية)</span></div>
+          <div class="flex justify-between py-1"><span class="text-red-400">is_reported_inaccurate</span><span class="text-slate-400">BOOLEAN [FR-53]</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>مأخوذة من واجهة فحص الأمراض UI-14</span>
+        <span class="text-emerald-400 font-bold">FR-47 إلى FR-53</span>
+      </div>
+    </div>
+
+    <!-- 17. notifications -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="ai_admin">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">REALTIME</span>
+            <h4 class="text-lg font-black text-white font-mono">notifications</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-slate-800 text-slate-300">UI-27</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">سجل الإشعارات المبوب لكافة التحديثات الفورية في المنصة.</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 user_id</span><span class="text-slate-400">BIGINT (FK -> users)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">title & body</span><span class="text-slate-400">عنوان ونص التنبيه</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">category</span><span class="text-purple-400">order | opp | freight | chat</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">action_url</span><span class="text-slate-400">VARCHAR (رابط الانتقال السريع)</span></div>
+          <div class="flex justify-between py-1"><span class="text-slate-200">is_read</span><span class="text-slate-400">BOOLEAN DEFAULT FALSE</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>مركز التنبيهات المبوب UI-27</span>
+        <span class="text-emerald-400 font-bold">FR-16, FR-37, FR-38</span>
+      </div>
+    </div>
+
+    <!-- 18. audit_logs -->
+    <div class="table-card bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between" data-module="ai_admin">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+          <div>
+            <span class="text-[11px] text-emerald-400 font-mono font-bold">GOVERNANCE</span>
+            <h4 class="text-lg font-black text-white font-mono">audit_logs</h4>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] rounded-lg bg-slate-800 text-slate-300">UI-31, UI-32</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">سجل رقابة أمني يسجل كافة العمليات الإدارية الحساسة لضمان سلامة النظام.</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-amber-400 font-bold">🔑 id</span><span class="text-slate-400">BIGSERIAL (PK)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-cyan-400">🔗 admin_id</span><span class="text-slate-400">BIGINT (FK -> users)</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">action</span><span class="text-purple-400">suspend | activate | delete</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">target_table & id</span><span class="text-slate-400">السجل المستهدف</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-800/50"><span class="text-slate-200">ip_address</span><span class="text-slate-400">VARCHAR(45)</span></div>
+          <div class="flex justify-between py-1"><span class="text-slate-200">details_json</span><span class="text-slate-400">JSONB (بيانات التغيير)</span></div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-800/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <span>تطبيق متطلب الأمان الرقابي NFR-15</span>
+        <span class="text-emerald-400 font-bold">FR-41, FR-42</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function filterModule(mod) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('bg-emerald-600', 'text-white');
+        b.classList.add('bg-slate-900', 'text-slate-300');
+      });
+      event.target.classList.remove('bg-slate-900', 'text-slate-300');
+      event.target.classList.add('bg-emerald-600', 'text-white');
+
+      const cards = document.querySelectorAll('.table-card');
+      cards.forEach(card => {
+        if (mod === 'all' || card.getAttribute('data-module') === mod) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

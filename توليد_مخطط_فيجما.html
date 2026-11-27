@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مُولّد ومُصدّر مخطط فيجما (Figma ERD) - منصة الجوف الزراعية</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+    body { font-family: 'Cairo', sans-serif; }
+    .mermaid svg { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 p-4 md:p-8 min-h-screen selection:bg-emerald-500 selection:text-white">
+
+  <!-- Header -->
+  <div class="max-w-7xl mx-auto mb-8">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-slate-800 pb-6">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 text-xs font-bold mb-3 shadow-inner">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>منصة الجوف الزراعية | جاهز للنسخ المباشر إلى Figma & FigJam</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-black text-white">
+          كود مخطط الكيانات والعلاقات المكتمل (Chen Notation)
+        </h1>
+        <p class="text-slate-400 text-sm mt-2 max-w-2xl leading-relaxed">
+          تم الحفاظ على نفس تصميم رسمتك الأصلية (مستطيلات للكيانات، معينات للعلاقات، وبيضاويات للحقول) مع تصحيح النقص الحرج وإضافة متطلبات التحليل المتبقية.
+        </p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button onclick="copyCode()" id="copyBtn" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-all shadow-lg shadow-emerald-900/40 flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          <span id="copyBtnText">نسخ الكود لـ Figma</span>
+        </button>
+
+        <button onclick="downloadSvg()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition-all border border-slate-700 flex items-center gap-2">
+          <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+          <span>تحميل SVG لفيجما مباشرة</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Instructions Box -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+        <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm mb-2">
+          <span>🚀 الطريقة الأولى (الأسرع والأسهل عبر موقع Mermaid Live):</span>
+        </div>
+        <ol class="text-xs text-slate-300 space-y-1.5 list-decimal list-inside leading-relaxed">
+          <li>اضغط زر <strong class="text-white">"نسخ الكود لـ Figma"</strong> بالأعلى.</li>
+          <li>افتح موقع <a href="https://mermaid.live" target="_blank" class="text-emerald-400 underline font-bold">mermaid.live</a> والصق الكود باليسار.</li>
+          <li>اضغط على زر <strong class="text-amber-300">"Actions" ➔ "Copy SVG"</strong>.</li>
+          <li>ارجع لـ <strong>Figma</strong> واضغط <strong>Ctrl + V</strong>، وسيتحول فوراً لرسمة فيكتور قابلة للتعديل والتحريك!</li>
+        </ol>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+        <div class="flex items-center gap-2 text-blue-400 font-bold text-sm mb-2">
+          <span>🎨 الطريقة الثانية (مباشرة داخل Figma عبر الإضافات):</span>
+        </div>
+        <ol class="text-xs text-slate-300 space-y-1.5 list-decimal list-inside leading-relaxed">
+          <li>داخل Figma أو FigJam، افتح قائمة <strong>Plugins</strong> أو اضغط <strong>Ctrl + /</strong>.</li>
+          <li>ابحث عن إضافة باسم <strong>"Mermaid"</strong> (مثل <em>Mermaid to UI</em> أو <em>Mermaid Previewer</em>).</li>
+          <li>الصق الكود واضغط <strong>Insert</strong> ليتم رسمه على الكانفاس مباشرة.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary of Added / Corrected items -->
+  <div class="max-w-7xl mx-auto mb-6 bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
+    <h3 class="text-xs font-bold text-amber-400 mb-2 flex items-center gap-1.5">
+      <span>✨ التعديلات والإضافات التي تمت مع الحفاظ على جميع جداولك الـ 15:</span>
+    </h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-[11px] text-slate-300">
+      <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+        <strong class="text-white block mb-1">1. تصحيح طلب استثمار:</strong>
+        إضافة حقل <code>المبلغ المقترح للاستثمار</code> المنسي في الرسم.
+      </div>
+      <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+        <strong class="text-white block mb-1">2. المساعد الذكي (جديد):</strong>
+        إضافة كيان <code>محادثات المساعد الذكي</code> لسجل استشارات المزارع (FR-47).
+      </div>
+      <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+        <strong class="text-white block mb-1">3. فحص الآفات بالصور (جديد):</strong>
+        إضافة كيان <code>تشخيص الآفات بالصور</code> للتشخيص الذكي (FR-49).
+      </div>
+      <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+        <strong class="text-white block mb-1">4. توثيق الحسابات (جديد):</strong>
+        إضافة كيان <code>طلب توثيق الحساب</code> لرفع صكوك الأراضي والرخص (FR-06).
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Visual Preview of the Diagram -->
+  <div class="max-w-7xl mx-auto bg-slate-900 border border-slate-800 rounded-3xl p-4 md:p-6 shadow-2xl relative overflow-hidden">
+    <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
+      <span class="text-sm font-bold text-white flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <span>المعاينة المرئية المباشرة للمخطط (Rendered Chen ERD)</span>
+      </span>
+      <span class="text-xs text-slate-400">يمكنك تكبير الصفحة أو سحب الرسمة</span>
+    </div>
+
+    <div id="mermaidContainer" class="mermaid bg-slate-950 p-4 rounded-2xl overflow-auto border border-slate-800 flex justify-center text-center">
+flowchart TB
+    E_User["المستخدم"]
+    E_Role["الأدوار"]
+    E_Product["المنتج الزراعي"]
+    E_Unit["وحدات القياس"]
+    E_Order["طلب الشراء"]
+    E_InvestOpp["الفرصة الاستثمارية"]
+    E_InvestReq["طلب استثمار"]
+    E_TransService["خدمة النقل الزراعي"]
+    E_Vehicle["بيانات المركبة"]
+    E_TransOrder["طلب نقل"]
+    E_Message["الرسالة"]
+    E_Media["الوسائط"]
+    E_Notification["الإشعارات"]
+    E_Complaint["البلاغات والشكاوى"]
+    E_Review["التقييمات"]
+    
+    E_AIChat["محادثات المساعد الذكي"]
+    E_AIDiagnosis["تشخيص الآفات بالصور"]
+    E_KYC["طلب توثيق الحساب"]
+
+    R_HasRole{"يضم"}
+    R_AddsProd{"يضيف"}
+    R_UnitMeasure{"يقاس بـ"}
+    R_CreatesOrder{"ينشئ"}
+    R_OrderProd{"يطلب"}
+    R_CreatesOpp{"ينشئ"}
+    R_OppReq{"يتضمن"}
+    R_AppliesReq{"يقدم"}
+    R_CreatesTrans{"ينشئ"}
+    R_ServiceVehicles{"تضم"}
+    R_VehicleUsed{"تستخدم في"}
+    R_CreatesTransOrder{"يقدم"}
+    R_OrderTrans{"يشحن عبر"}
+    R_TransServiceOrder{"تخدم"}
+    R_SendsMsg{"يرسل"}
+    R_ReceivesMsg{"يستقبل"}
+    R_MsgMedia{"تحتوي"}
+    R_ReceivesNotif{"يستلم"}
+    R_FilesComplaint{"يقدم"}
+    R_GivesReview{"يقدم تقييم"}
+    R_GetsReview{"يحصل على تقييم"}
+    R_ReviewOrder{"توثق عبر"}
+
+    R_ConsultsAI{"يستشير"}
+    R_PerformsDiagnosis{"يحلل فحص"}
+    R_SubmitsKYC{"يقدم طلب توثيق"}
+
+    E_Role ---|1| R_HasRole ---|N| E_User
+    E_User ---|1| R_AddsProd ---|N| E_Product
+    E_Unit ---|1| R_UnitMeasure ---|N| E_Product
+    E_User ---|1| R_CreatesOrder ---|N| E_Order
+    E_Product ---|1| R_OrderProd ---|N| E_Order
+    E_User ---|1| R_CreatesOpp ---|N| E_InvestOpp
+    E_InvestOpp ---|1| R_OppReq ---|N| E_InvestReq
+    E_User ---|1| R_AppliesReq ---|N| E_InvestReq
+    E_User ---|1| R_CreatesTrans ---|N| E_TransService
+    E_TransService ---|1| R_ServiceVehicles ---|N| E_Vehicle
+    E_Vehicle ---|1| R_VehicleUsed ---|N| E_TransOrder
+    E_User ---|1| R_CreatesTransOrder ---|N| E_TransOrder
+    E_Order ---|1| R_OrderTrans ---|1| E_TransOrder
+    E_TransService ---|1| R_TransServiceOrder ---|N| E_TransOrder
+    E_User ---|1| R_SendsMsg ---|N| E_Message
+    E_User ---|1| R_ReceivesMsg ---|N| E_Message
+    E_Message ---|1| R_MsgMedia ---|N| E_Media
+    E_User ---|1| R_ReceivesNotif ---|N| E_Notification
+    E_User ---|1| R_FilesComplaint ---|N| E_Complaint
+    E_User ---|1| R_GivesReview ---|N| E_Review
+    E_User ---|1| R_GetsReview ---|N| E_Review
+    E_Order ---|1| R_ReviewOrder ---|1| E_Review
+
+    E_User ---|1| R_ConsultsAI ---|N| E_AIChat
+    E_User ---|1| R_PerformsDiagnosis ---|N| E_AIDiagnosis
+    E_User ---|1| R_SubmitsKYC ---|1| E_KYC
+
+    A_U_PK(["<u>رقم المستخدم (PK)</u>"]) --- E_User
+    A_U_Name(["الاسم الكامل"]) --- E_User
+    A_U_Phone(["رقم الجوال"]) --- E_User
+    A_U_Pass(["كلمة المرور"]) --- E_User
+    A_U_RoleFK(["رقم الدور (FK)"]) --- E_User
+    A_U_Status(["حالة الحساب"]) --- E_User
+    A_U_Verified(["حالة التوثيق"]) --- E_User
+    A_U_AllowPhone(["السماح بعرض الجوال"]) --- E_User
+
+    A_R_PK(["<u>رقم الدور (PK)</u>"]) --- E_Role
+    A_R_Title(["عنوان الدور"]) --- E_Role
+
+    A_Unit_PK(["<u>رقم الوحدة (PK)</u>"]) --- E_Unit
+    A_Unit_Name(["اسم الوحدة"]) --- E_Unit
+
+    A_P_PK(["<u>رقم المنتج (PK)</u>"]) --- E_Product
+    A_P_Name(["اسم المنتج"]) --- E_Product
+    A_P_Var(["الصنف"]) --- E_Product
+    A_P_Crop(["نوع المحصول"]) --- E_Product
+    A_P_Qty(["الكمية"]) --- E_Product
+    A_P_Price(["السعر"]) --- E_Product
+    A_P_GPS(["إحداثيات المزرعة (GPS)"]) --- E_Product
+    A_P_Dist(["المديرية"]) --- E_Product
+    A_P_Desc(["وصف المنتج"]) --- E_Product
+    A_P_UFK(["رقم المستخدم (FK)"]) --- E_Product
+    A_P_UnitFK(["رقم الوحدة (FK)"]) --- E_Product
+
+    A_O_PK(["<u>رقم الطلب (PK)</u>"]) --- E_Order
+    A_O_Qty(["الكمية المطلوبة"]) --- E_Order
+    A_O_Status(["حالة الطلب"]) --- E_Order
+    A_O_UFK(["رقم المستخدم (FK)"]) --- E_Order
+    A_O_PFK(["رقم المنتج (FK)"]) --- E_Order
+
+    A_IO_PK(["<u>رقم الفرصة (PK)</u>"]) --- E_InvestOpp
+    A_IO_Loc(["الموقع"]) --- E_InvestOpp
+    A_IO_Crop(["المحصول المستهدف"]) --- E_InvestOpp
+    A_IO_Cap(["رأس المال المطلوب"]) --- E_InvestOpp
+    A_IO_Area(["المساحة الكلية"]) --- E_InvestOpp
+    A_IO_Desc(["وصف المشروع"]) --- E_InvestOpp
+    A_IO_Dur(["المدة الزمنية"]) --- E_InvestOpp
+    A_IO_UFK(["رقم المستخدم (FK)"]) --- E_InvestOpp
+
+    A_IR_PK(["<u>رقم طلب الاستثمار (PK)</u>"]) --- E_InvestReq
+    A_IR_Offer(["المبلغ المقترح للاستثمار"]) --- E_InvestReq
+    A_IR_Status(["حالة طلب الاستثمار"]) --- E_InvestReq
+    A_IR_OFK(["رقم الفرصة (FK)"]) --- E_InvestReq
+    A_IR_UFK(["رقم المستخدم (FK)"]) --- E_InvestReq
+
+    A_TS_PK(["<u>رقم خدمة النقل (PK)</u>"]) --- E_TransService
+    A_TS_Prods(["أنواع المنتجات التي يستطيع نقلها"]) --- E_TransService
+    A_TS_Areas(["مناطق التغطية"]) --- E_TransService
+    A_TS_GPS(["موقع الناقل (GPS)"]) --- E_TransService
+    A_TS_UFK(["رقم المستخدم (FK)"]) --- E_TransService
+
+    A_V_PK(["<u>رقم المركبة (PK)</u>"]) --- E_Vehicle
+    A_V_Type(["نوع المركبة"]) --- E_Vehicle
+    A_V_Plate(["رقم اللوحة"]) --- E_Vehicle
+    A_V_Cap(["سعة الحمولة"]) --- E_Vehicle
+    A_V_SFK(["رقم خدمة النقل (FK)"]) --- E_Vehicle
+
+    A_TO_PK(["<u>رقم طلب النقل (PK)</u>"]) --- E_TransOrder
+    A_TO_Pick(["موقع الاستلام"]) --- E_TransOrder
+    A_TO_Deliv(["موقع التسليم"]) --- E_TransOrder
+    A_TO_Time(["موعد استلام الشحنة"]) --- E_TransOrder
+    A_TO_Units(["عدد وحدات التعبئة"]) --- E_TransOrder
+    A_TO_PackType(["نوع التعبئة"]) --- E_TransOrder
+    A_TO_Weight(["وزن الحمولة"]) --- E_TransOrder
+    A_TO_Cap(["سعة الحمولة"]) --- E_TransOrder
+    A_TO_Status(["حالة طلب النقل"]) --- E_TransOrder
+    A_TO_UFK(["رقم المستخدم (FK)"]) --- E_TransOrder
+    A_TO_SFK(["رقم خدمة النقل (FK)"]) --- E_TransOrder
+    A_TO_VFK(["رقم المركبة (FK)"]) --- E_TransOrder
+    A_TO_OFK(["رقم طلب الشراء (FK)"]) --- E_TransOrder
+
+    A_M_PK(["<u>رقم الرسالة (PK)</u>"]) --- E_Message
+    A_M_Text(["نص الرسالة"]) --- E_Message
+    A_M_Time(["تاريخ ووقت الإرسال"]) --- E_Message
+    A_M_SenderFK(["رقم المرسل (FK)"]) --- E_Message
+    A_M_RecvFK(["رقم المستقبل (FK)"]) --- E_Message
+
+    A_Med_PK(["<u>رقم الوسائط (PK)</u>"]) --- E_Media
+    A_Med_Name(["اسم الملف"]) --- E_Media
+    A_Med_Type(["نوع الوسائط"]) --- E_Media
+    A_Med_Size(["حجم الملف"]) --- E_Media
+    A_Med_URL(["مسار رابط الوسائط"]) --- E_Media
+    A_Med_MFK(["رقم الرسالة (FK)"]) --- E_Media
+
+    A_N_PK(["<u>رقم الإشعار (PK)</u>"]) --- E_Notification
+    A_N_Title(["عنوان الإشعار"]) --- E_Notification
+    A_N_Body(["نص الإشعار"]) --- E_Notification
+    A_N_Type(["نوع الإشعار"]) --- E_Notification
+    A_N_Time(["تاريخ ووقت الإشعار"]) --- E_Notification
+    A_N_Status(["حالة الإشعار"]) --- E_Notification
+    A_N_UFK(["رقم المستخدم (FK)"]) --- E_Notification
+
+    A_C_PK(["<u>رقم البلاغ والشكوى (PK)</u>"]) --- E_Complaint
+    A_C_Type(["نوع الطلب"]) --- E_Complaint
+    A_C_Subj(["موضوع البلاغ والشكوى"]) --- E_Complaint
+    A_C_Det(["تفاصيل البلاغ والشكوى"]) --- E_Complaint
+    A_C_Date(["تاريخ التقديم"]) --- E_Complaint
+    A_C_Status(["الحالة"]) --- E_Complaint
+    A_C_Action(["الإجراء المتخذ"]) --- E_Complaint
+    A_C_UFK(["رقم المستخدم (FK)"]) --- E_Complaint
+    A_C_AgainstFK(["رقم المشتكى عليه (FK)"]) --- E_Complaint
+
+    A_Rev_PK(["<u>رقم التقييم (PK)</u>"]) --- E_Review
+    A_Rev_Score(["درجة التقييم"]) --- E_Review
+    A_Rev_Date(["تاريخ التقييم"]) --- E_Review
+    A_Rev_ByFK(["رقم المستخدم المقيم (FK)"]) --- E_Review
+    A_Rev_ToFK(["رقم المستخدم المقيم له (FK)"]) --- E_Review
+    A_Rev_OFK(["رقم طلب الشراء (FK)"]) --- E_Review
+
+    A_AI_PK(["<u>رقم المحادثة (PK)</u>"]) --- E_AIChat
+    A_AI_Q(["نص السؤال"]) --- E_AIChat
+    A_AI_Ans(["نص الإجابة الإرشادية"]) --- E_AIChat
+    A_AI_Time(["تاريخ ووقت المحادثة"]) --- E_AIChat
+    A_AI_UFK(["رقم المستخدم (FK)"]) --- E_AIChat
+
+    A_Diag_PK(["<u>رقم التشخيص (PK)</u>"]) --- E_AIDiagnosis
+    A_Diag_Img(["صورة الآفة والمرض"]) --- E_AIDiagnosis
+    A_Diag_Res(["التشخيص المقترح"]) --- E_AIDiagnosis
+    A_Diag_Rec(["التوصيات والعلاج"]) --- E_AIDiagnosis
+    A_Diag_Date(["تاريخ الفحص"]) --- E_AIDiagnosis
+    A_Diag_UFK(["رقم المستخدم (FK)"]) --- E_AIDiagnosis
+
+    A_KYC_PK(["<u>رقم طلب التوثيق (PK)</u>"]) --- E_KYC
+    A_KYC_Type(["نوع المستند"]) --- E_KYC
+    A_KYC_File(["ملف المستند"]) --- E_KYC
+    A_KYC_Status(["حالة التوثيق"]) --- E_KYC
+    A_KYC_Date(["تاريخ التقديم"]) --- E_KYC
+    A_KYC_Rej(["سبب الرفض"]) --- E_KYC
+    A_KYC_UFK(["رقم المستخدم (FK)"]) --- E_KYC
+    </div>
+  </div>
+
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+
+    const rawMermaidCode = `flowchart TB
+    E_User["المستخدم"]
+    E_Role["الأدوار"]
+    E_Product["المنتج الزراعي"]
+    E_Unit["وحدات القياس"]
+    E_Order["طلب الشراء"]
+    E_InvestOpp["الفرصة الاستثمارية"]
+    E_InvestReq["طلب استثمار"]
+    E_TransService["خدمة النقل الزراعي"]
+    E_Vehicle["بيانات المركبة"]
+    E_TransOrder["طلب نقل"]
+    E_Message["الرسالة"]
+    E_Media["الوسائط"]
+    E_Notification["الإشعارات"]
+    E_Complaint["البلاغات والشكاوى"]
+    E_Review["التقييمات"]
+    
+    E_AIChat["محادثات المساعد الذكي"]
+    E_AIDiagnosis["تشخيص الآفات بالصور"]
+    E_KYC["طلب توثيق الحساب"]
+
+    R_HasRole{"يضم"}
+    R_AddsProd{"يضيف"}
+    R_UnitMeasure{"يقاس بـ"}
+    R_CreatesOrder{"ينشئ"}
+    R_OrderProd{"يطلب"}
+    R_CreatesOpp{"ينشئ"}
+    R_OppReq{"يتضمن"}
+    R_AppliesReq{"يقدم"}
+    R_CreatesTrans{"ينشئ"}
+    R_ServiceVehicles{"تضم"}
+    R_VehicleUsed{"تستخدم في"}
+    R_CreatesTransOrder{"يقدم"}
+    R_OrderTrans{"يشحن عبر"}
+    R_TransServiceOrder{"تخدم"}
+    R_SendsMsg{"يرسل"}
+    R_ReceivesMsg{"يستقبل"}
+    R_MsgMedia{"تحتوي"}
+    R_ReceivesNotif{"يستلم"}
+    R_FilesComplaint{"يقدم"}
+    R_GivesReview{"يقدم تقييم"}
+    R_GetsReview{"يحصل على تقييم"}
+    R_ReviewOrder{"توثق عبر"}
+
+    R_ConsultsAI{"يستشير"}
+    R_PerformsDiagnosis{"يحلل فحص"}
+    R_SubmitsKYC{"يقدم طلب توثيق"}
+
+    E_Role ---|1| R_HasRole ---|N| E_User
+    E_User ---|1| R_AddsProd ---|N| E_Product
+    E_Unit ---|1| R_UnitMeasure ---|N| E_Product
+    E_User ---|1| R_CreatesOrder ---|N| E_Order
+    E_Product ---|1| R_OrderProd ---|N| E_Order
+    E_User ---|1| R_CreatesOpp ---|N| E_InvestOpp
+    E_InvestOpp ---|1| R_OppReq ---|N| E_InvestReq
+    E_User ---|1| R_AppliesReq ---|N| E_InvestReq
+    E_User ---|1| R_CreatesTrans ---|N| E_TransService
+    E_TransService ---|1| R_ServiceVehicles ---|N| E_Vehicle
+    E_Vehicle ---|1| R_VehicleUsed ---|N| E_TransOrder
+    E_User ---|1| R_CreatesTransOrder ---|N| E_TransOrder
+    E_Order ---|1| R_OrderTrans ---|1| E_TransOrder
+    E_TransService ---|1| R_TransServiceOrder ---|N| E_TransOrder
+    E_User ---|1| R_SendsMsg ---|N| E_Message
+    E_User ---|1| R_ReceivesMsg ---|N| E_Message
+    E_Message ---|1| R_MsgMedia ---|N| E_Media
+    E_User ---|1| R_ReceivesNotif ---|N| E_Notification
+    E_User ---|1| R_FilesComplaint ---|N| E_Complaint
+    E_User ---|1| R_GivesReview ---|N| E_Review
+    E_User ---|1| R_GetsReview ---|N| E_Review
+    E_Order ---|1| R_ReviewOrder ---|1| E_Review
+
+    E_User ---|1| R_ConsultsAI ---|N| E_AIChat
+    E_User ---|1| R_PerformsDiagnosis ---|N| E_AIDiagnosis
+    E_User ---|1| R_SubmitsKYC ---|1| E_KYC
+
+    A_U_PK(["<u>رقم المستخدم (PK)</u>"]) --- E_User
+    A_U_Name(["الاسم الكامل"]) --- E_User
+    A_U_Phone(["رقم الجوال"]) --- E_User
+    A_U_Pass(["كلمة المرور"]) --- E_User
+    A_U_RoleFK(["رقم الدور (FK)"]) --- E_User
+    A_U_Status(["حالة الحساب"]) --- E_User
+    A_U_Verified(["حالة التوثيق"]) --- E_User
+    A_U_AllowPhone(["السماح بعرض الجوال"]) --- E_User
+
+    A_R_PK(["<u>رقم الدور (PK)</u>"]) --- E_Role
+    A_R_Title(["عنوان الدور"]) --- E_Role
+
+    A_Unit_PK(["<u>رقم الوحدة (PK)</u>"]) --- E_Unit
+    A_Unit_Name(["اسم الوحدة"]) --- E_Unit
+
+    A_P_PK(["<u>رقم المنتج (PK)</u>"]) --- E_Product
+    A_P_Name(["اسم المنتج"]) --- E_Product
+    A_P_Var(["الصنف"]) --- E_Product
+    A_P_Crop(["نوع المحصول"]) --- E_Product
+    A_P_Qty(["الكمية"]) --- E_Product
+    A_P_Price(["السعر"]) --- E_Product
+    A_P_GPS(["إحداثيات المزرعة (GPS)"]) --- E_Product
+    A_P_Dist(["المديرية"]) --- E_Product
+    A_P_Desc(["وصف المنتج"]) --- E_Product
+    A_P_UFK(["رقم المستخدم (FK)"]) --- E_Product
+    A_P_UnitFK(["رقم الوحدة (FK)"]) --- E_Product
+
+    A_O_PK(["<u>رقم الطلب (PK)</u>"]) --- E_Order
+    A_O_Qty(["الكمية المطلوبة"]) --- E_Order
+    A_O_Status(["حالة الطلب"]) --- E_Order
+    A_O_UFK(["رقم المستخدم (FK)"]) --- E_Order
+    A_O_PFK(["رقم المنتج (FK)"]) --- E_Order
+
+    A_IO_PK(["<u>رقم الفرصة (PK)</u>"]) --- E_InvestOpp
+    A_IO_Loc(["الموقع"]) --- E_InvestOpp
+    A_IO_Crop(["المحصول المستهدف"]) --- E_InvestOpp
+    A_IO_Cap(["رأس المال المطلوب"]) --- E_InvestOpp
+    A_IO_Area(["المساحة الكلية"]) --- E_InvestOpp
+    A_IO_Desc(["وصف المشروع"]) --- E_InvestOpp
+    A_IO_Dur(["المدة الزمنية"]) --- E_InvestOpp
+    A_IO_UFK(["رقم المستخدم (FK)"]) --- E_InvestOpp
+
+    A_IR_PK(["<u>رقم طلب الاستثمار (PK)</u>"]) --- E_InvestReq
+    A_IR_Offer(["المبلغ المقترح للاستثمار"]) --- E_InvestReq
+    A_IR_Status(["حالة طلب الاستثمار"]) --- E_InvestReq
+    A_IR_OFK(["رقم الفرصة (FK)"]) --- E_InvestReq
+    A_IR_UFK(["رقم المستخدم (FK)"]) --- E_InvestReq
+
+    A_TS_PK(["<u>رقم خدمة النقل (PK)</u>"]) --- E_TransService
+    A_TS_Prods(["أنواع المنتجات التي يستطيع نقلها"]) --- E_TransService
+    A_TS_Areas(["مناطق التغطية"]) --- E_TransService
+    A_TS_GPS(["موقع الناقل (GPS)"]) --- E_TransService
+    A_TS_UFK(["رقم المستخدم (FK)"]) --- E_TransService
+
+    A_V_PK(["<u>رقم المركبة (PK)</u>"]) --- E_Vehicle
+    A_V_Type(["نوع المركبة"]) --- E_Vehicle
+    A_V_Plate(["رقم اللوحة"]) --- E_Vehicle
+    A_V_Cap(["سعة الحمولة"]) --- E_Vehicle
+    A_V_SFK(["رقم خدمة النقل (FK)"]) --- E_Vehicle
+
+    A_TO_PK(["<u>رقم طلب النقل (PK)</u>"]) --- E_TransOrder
+    A_TO_Pick(["موقع الاستلام"]) --- E_TransOrder
+    A_TO_Deliv(["موقع التسليم"]) --- E_TransOrder
+    A_TO_Time(["موعد استلام الشحنة"]) --- E_TransOrder
+    A_TO_Units(["عدد وحدات التعبئة"]) --- E_TransOrder
+    A_TO_PackType(["نوع التعبئة"]) --- E_TransOrder
+    A_TO_Weight(["وزن الحمولة"]) --- E_TransOrder
+    A_TO_Cap(["سعة الحمولة"]) --- E_TransOrder
+    A_TO_Status(["حالة طلب النقل"]) --- E_TransOrder
+    A_TO_UFK(["رقم المستخدم (FK)"]) --- E_TransOrder
+    A_TO_SFK(["رقم خدمة النقل (FK)"]) --- E_TransOrder
+    A_TO_VFK(["رقم المركبة (FK)"]) --- E_TransOrder
+    A_TO_OFK(["رقم طلب الشراء (FK)"]) --- E_TransOrder
+
+    A_M_PK(["<u>رقم الرسالة (PK)</u>"]) --- E_Message
+    A_M_Text(["نص الرسالة"]) --- E_Message
+    A_M_Time(["تاريخ ووقت الإرسال"]) --- E_Message
+    A_M_SenderFK(["رقم المرسل (FK)"]) --- E_Message
+    A_M_RecvFK(["رقم المستقبل (FK)"]) --- E_Message
+
+    A_Med_PK(["<u>رقم الوسائط (PK)</u>"]) --- E_Media
+    A_Med_Name(["اسم الملف"]) --- E_Media
+    A_Med_Type(["نوع الوسائط"]) --- E_Media
+    A_Med_Size(["حجم الملف"]) --- E_Media
+    A_Med_URL(["مسار رابط الوسائط"]) --- E_Media
+    A_Med_MFK(["رقم الرسالة (FK)"]) --- E_Media
+
+    A_N_PK(["<u>رقم الإشعار (PK)</u>"]) --- E_Notification
+    A_N_Title(["عنوان الإشعار"]) --- E_Notification
+    A_N_Body(["نص الإشعار"]) --- E_Notification
+    A_N_Type(["نوع الإشعار"]) --- E_Notification
+    A_N_Time(["تاريخ ووقت الإشعار"]) --- E_Notification
+    A_N_Status(["حالة الإشعار"]) --- E_Notification
+    A_N_UFK(["رقم المستخدم (FK)"]) --- E_Notification
+
+    A_C_PK(["<u>رقم البلاغ والشكوى (PK)</u>"]) --- E_Complaint
+    A_C_Type(["نوع الطلب"]) --- E_Complaint
+    A_C_Subj(["موضوع البلاغ والشكوى"]) --- E_Complaint
+    A_C_Det(["تفاصيل البلاغ والشكوى"]) --- E_Complaint
+    A_C_Date(["تاريخ التقديم"]) --- E_Complaint
+    A_C_Status(["الحالة"]) --- E_Complaint
+    A_C_Action(["الإجراء المتخذ"]) --- E_Complaint
+    A_C_UFK(["رقم المستخدم (FK)"]) --- E_Complaint
+    A_C_AgainstFK(["رقم المشتكى عليه (FK)"]) --- E_Complaint
+
+    A_Rev_PK(["<u>رقم التقييم (PK)</u>"]) --- E_Review
+    A_Rev_Score(["درجة التقييم"]) --- E_Review
+    A_Rev_Date(["تاريخ التقييم"]) --- E_Review
+    A_Rev_ByFK(["رقم المستخدم المقيم (FK)"]) --- E_Review
+    A_Rev_ToFK(["رقم المستخدم المقيم له (FK)"]) --- E_Review
+    A_Rev_OFK(["رقم طلب الشراء (FK)"]) --- E_Review
+
+    A_AI_PK(["<u>رقم المحادثة (PK)</u>"]) --- E_AIChat
+    A_AI_Q(["نص السؤال"]) --- E_AIChat
+    A_AI_Ans(["نص الإجابة الإرشادية"]) --- E_AIChat
+    A_AI_Time(["تاريخ ووقت المحادثة"]) --- E_AIChat
+    A_AI_UFK(["رقم المستخدم (FK)"]) --- E_AIChat
+
+    A_Diag_PK(["<u>رقم التشخيص (PK)</u>"]) --- E_AIDiagnosis
+    A_Diag_Img(["صورة الآفة والمرض"]) --- E_AIDiagnosis
+    A_Diag_Res(["التشخيص المقترح"]) --- E_AIDiagnosis
+    A_Diag_Rec(["التوصيات والعلاج"]) --- E_AIDiagnosis
+    A_Diag_Date(["تاريخ الفحص"]) --- E_AIDiagnosis
+    A_Diag_UFK(["رقم المستخدم (FK)"]) --- E_AIDiagnosis
+
+    A_KYC_PK(["<u>رقم طلب التوثيق (PK)</u>"]) --- E_KYC
+    A_KYC_Type(["نوع المستند"]) --- E_KYC
+    A_KYC_File(["ملف المستند"]) --- E_KYC
+    A_KYC_Status(["حالة التوثيق"]) --- E_KYC
+    A_KYC_Date(["تاريخ التقديم"]) --- E_KYC
+    A_KYC_Rej(["سبب الرفض"]) --- E_KYC
+    A_KYC_UFK(["رقم المستخدم (FK)"]) --- E_KYC`;
+
+    function copyCode() {
+      navigator.clipboard.writeText(rawMermaidCode).then(() => {
+        const btnText = document.getElementById('copyBtnText');
+        btnText.innerText = '✅ تم نسخ الكود بنجاح!';
+        setTimeout(() => {
+          btnText.innerText = 'نسخ الكود لـ Figma';
+        }, 3000);
+      });
+    }
+
+    function downloadSvg() {
+      const svg = document.querySelector('#mermaidContainer svg');
+      if (!svg) {
+        alert('انتظر لحظة حتى يتم تحميل الرسمة ثم حاول مجدداً');
+        return;
+      }
+      const serializer = new XMLSerializer();
+      let source = serializer.serializeToString(svg);
+      if(!source.match(/^<svg[^>]+xmlns="http\:\/\/www\.w3\.org\/2000\/svg"/)){
+        source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+      }
+      const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(source);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'مخطط_قاعدة_البيانات_فيجما.svg';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+  </script>
+</body>
+</html>
